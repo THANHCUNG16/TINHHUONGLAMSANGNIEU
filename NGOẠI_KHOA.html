@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Thi thử &amp; Luyện viết Tự luận Lâm sàng Ngoại khoa Y3 — Chuyên khoa Tiết niệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-container: #fdf4e3;
+      --on-warning-container: #7a4600;
+      --error-container: #fbeae8;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Focus */
+      --focus: #0f7c8a;
+
+      /* Fonts */
+      --font-headline: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-body: 'Be Vietnam Pro', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgba(27, 43, 51, 0.05), 0 6px 16px rgba(27, 43, 51, 0.05);
+      --focus-ring: 0 0 0 3px var(--primary-container), 0 0 0 5px var(--focus);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .app-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .title-block {
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+    .header-status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .chip[data-status="ok"] {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--tertiary) 30%, var(--background));
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 28%, var(--background));
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: color-mix(in srgb, var(--warning) 35%, var(--background));
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, var(--background));
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-outline {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Status cards */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.65rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.15;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter toolbar */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Case cards */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .case-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .case-card[data-urgency="critical"] { border-left-color: var(--error); }
+    .case-card[data-urgency="high"] { border-left-color: var(--warning); }
+    .case-card[data-urgency="standard"] { border-left-color: var(--primary); }
+
+    .case-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .case-code {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .case-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.18rem;
+      line-height: 1.28;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .case-summary {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-mini {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .case-progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .case-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Reference quick drawer on dashboard */
+    .ref-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .ref-item {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .ref-item h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .ref-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Exam workspace */
+    .hidden { display: none !important; }
+
+    .exam-toolbar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .exam-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .exam-timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .exam-timer-box[data-urgency="warn"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .exam-timer-box[data-urgency="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .timer-phase-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+    .timer-phase-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+    }
+    .timer-sub-bar {
+      width: 170px;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .timer-sub-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 300ms linear;
+    }
+    .exam-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Inline feedback banner */
+    .feedback-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .feedback-banner[data-type="ok"] {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      border-left-color: var(--tertiary);
+    }
+    .feedback-banner[data-type="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+      border-left-color: var(--error);
+    }
+
+    /* Workspace 2-col layout */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Clinical vignette panel */
+    .vignette-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .vignette-section {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .vignette-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .vignette-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.62;
+    }
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .vital-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .vital-box[data-flag="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .vital-box[data-flag="warn"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .vital-name {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .vital-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin-top: var(--space-2xs);
+    }
+
+    /* Essay panel & 7 questions */
+    .essay-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .part-banner {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .part-banner h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .part-banner p {
+      margin: var(--space-2xs) 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-label {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .question-subprompt {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 128px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    .textarea-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 2-tier hints & rubric */
+    .hint-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .hint-drawer {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .hint-drawer[data-tier="2"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .hint-drawer[data-tier="rubric"] {
+      border-left-color: var(--tertiary);
+      background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hint-drawer-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .hint-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+    }
+    .hint-list li + li {
+      margin-top: var(--space-xs);
+    }
+    .keyword-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .keyword-btn {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-warning-container);
+      border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--background));
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .keyword-btn:hover {
+      background: var(--background);
+      border-color: var(--warning);
+    }
+
+    /* Reference IPSS / Clinical Table */
+    .clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: var(--space-sm);
+    }
+    .clinical-table th {
+      text-align: left;
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .clinical-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Copy modal / preview box (inline collapsible panel, no modal popup!) */
+    .copy-preview-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .copy-preview-pre {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .source-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-xl);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .app-header {
+        padding: var(--space-md);
+      }
+      .vitals-grid {
+        grid-template-columns: 1fr;
+      }
+      .exam-toolbar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="title-block">
+          <div class="kicker">Ngoại khoa Y3 · Chuyên khoa Tiết niệu</div>
+          <h1 class="title">Thi thử &amp; Luyện viết Tự luận Lâm sàng</h1>
+          <p class="lede">
+            Hệ thống 5 ca bệnh trọng tâm chuẩn mục tiêu thực tập Ngoại Y3 với cấu trúc tự luận 7 câu, đồng hồ hai chặng 45 phút (30 phút Phần A + 15 phút Phần B), gợi ý tư duy hai cấp độ và đáp án mẫu Bộ môn.
+          </p>
+        </div>
+        <div class="header-status-group">
+          <span id="save-status-chip" class="chip" data-status="ok">Tự động lưu phiên làm việc</span>
+          <button type="button" id="nav-dashboard-btn" class="btn btn-outline btn-sm hidden" onclick="showDashboard()">
+            Quay lại Bảng chọn Đề
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard-view" aria-label="Bảng chọn đề thi lâm sàng">
+        <div class="kpi-grid">
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">Ngân hàng Ca bệnh</div>
+            <div class="kpi-value" id="kpi-total-cases">5 ca trọng tâm</div>
+            <div class="kpi-caption">Sỏi niệu quản · BPH · Sỏi bàng quang · Xoắn tinh hoàn · Vỡ bàng quang</div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">Tiến độ Luyện viết</div>
+            <div class="kpi-value" id="kpi-completed-count">0 / 5 ca</div>
+            <div class="kpi-caption" id="kpi-answered-questions">Đã viết 0 / 35 câu trả lời</div>
+          </div>
+          <div class="status-card" data-status="warn">
+            <div class="kpi-label">Cấu trúc Thi thử</div>
+            <div class="kpi-value">45 phút · 7 câu</div>
+            <div class="kpi-caption">Phần A: 30 phút (5 câu) · Phần B: 15 phút (2 câu)</div>
+          </div>
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">Chấm điểm nhanh</div>
+            <div class="kpi-value">Xuất bài + Rubric</div>
+            <div class="kpi-caption">Sao chép nguyên văn bài làm để dán cho AI chấm theo barem</div>
+          </div>
+        </div>
+
+        <div class="section-header-row" style="margin-top: var(--space-lg);">
+          <h2 class="section-title">Chọn Đề thi Ca bệnh Lâm sàng</h2>
+          <div class="filter-pills" role="group" aria-label="Lọc theo nhóm bệnh lý">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setCaseFilter('all')">Tất cả (5)</button>
+            <button type="button" class="filter-pill" data-filter="critical" aria-pressed="false" onclick="setCaseFilter('critical')">Cấp cứu tối khẩn (3)</button>
+            <button type="button" class="filter-pill" data-filter="obstruction" aria-pressed="false" onclick="setCaseFilter('obstruction')">Hội chứng Tắc nghẽn (3)</button>
+            <button type="button" class="filter-pill" data-filter="trauma" aria-pressed="false" onclick="setCaseFilter('trauma')">Chấn thương &amp; Cấp cứu bìu (2)</button>
+          </div>
+        </div>
+
+        <div id="case-grid" class="case-grid" style="margin-top: var(--space-md);"></div>
+
+        <div class="ref-panel" style="margin-top: var(--space-lg);">
+          <div class="section-header-row">
+            <h2 class="section-title">Bảng tra cứu nhanh Chuẩn Y3 Tiết niệu</h2>
+            <span class="chip" data-status="info">Tóm tắt quy chuẩn Bộ môn</span>
+          </div>
+          <div class="ref-grid">
+            <div class="ref-item">
+              <h4>Phân biệt Bí tiểu cấp &amp; Bí tiểu mạn</h4>
+              <p>Bí tiểu cấp: đau căng hạ vị dữ dội, cầu bàng quang ấn rất đau, cần thông tiểu giải áp ngay. Bí tiểu mạn: diễn tiến âm thầm, ít/không đau, biểu hiện tiểu rỉ tràn đầy, nguy cơ trào ngược gây ứ nước thận 2 bên và suy thận sau thận.</p>
+            </div>
+            <div class="ref-item">
+              <h4>Phân tầng Thang điểm IPSS (BPH)</h4>
+              <p>0–7 điểm: Triệu chứng nhẹ · 8–19 điểm: Triệu chứng trung bình · 20–35 điểm: Triệu chứng nặng. Đánh giá 7 câu hỏi LUTS (tống xuất &amp; chứa đựng) kết hợp điểm QoL trước khi quyết định điều trị nội khoa hay phẫu thuật.</p>
+            </div>
+            <div class="ref-item">
+              <h4>Cấp cứu Ngoại niệu không được trì hoãn</h4>
+              <p>Nhiễm khuẩn tiết niệu kèm tắc nghẽn (nguy cơ Urosepsis) phải dẫn lưu giải áp cấp cứu. Xoắn tinh hoàn có cửa sổ vàng 6 giờ, chẩn đoán lâm sàng là chính (dấu Prehn âm tính, mất phản xạ da bìu), không để siêu âm làm chậm mổ.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAM WORKSPACE VIEW -->
+      <section id="exam-view" class="hidden" aria-label="Phòng thi tự luận lâm sàng">
+        <div class="exam-toolbar">
+          <div class="exam-toolbar-left">
+            <button type="button" class="btn btn-subtle btn-sm" onclick="showDashboard()">Danh sách Đề</button>
+            <div class="exam-timer-box" id="timer-box" data-urgency="normal">
+              <div>
+                <div class="kpi-label">Đồng hồ Thi thử</div>
+                <div class="timer-readout" id="timer-display">45:00</div>
+              </div>
+              <div class="timer-phase-info">
+                <div class="timer-phase-title" id="timer-phase-label">Phần A (30p) · Tiếp cận &amp; Chẩn đoán</div>
+                <div class="timer-sub-bar" aria-hidden="true">
+                  <div class="timer-sub-fill" id="timer-progress-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                <button type="button" id="timer-toggle-btn" class="btn btn-primary btn-sm" onclick="toggleTimer()">Bắt đầu</button>
+                <button type="button" id="timer-phase-btn" class="btn btn-outline btn-sm" onclick="jumpToPartB()">Sang Phần B (15p)</button>
+                <button type="button" class="btn btn-subtle btn-sm" onclick="resetTimer()">Đặt lại 45p</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyFullSubmission()">Copy bài làm (Chấm AI)</button>
+            <button type="button" id="toggle-all-rubric-btn" class="btn btn-outline btn-sm" onclick="toggleAllRubrics()">Hiện Đáp án mẫu</button>
+            <button type="button" id="reset-case-btn" class="btn btn-danger-outline btn-sm" onclick="resetCurrentCaseAnswers(this)">Xóa bài làm</button>
+          </div>
+        </div>
+
+        <div id="exam-feedback" class="feedback-banner hidden" role="status" aria-live="polite">
+          <span id="exam-feedback-text"></span>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="hideFeedback()">Đóng</button>
+        </div>
+
+        <div id="copy-preview-panel" class="copy-preview-panel hidden">
+          <div class="section-header-row">
+            <strong>Nội dung đã chuẩn bị để dán cho AI chấm điểm (Prompt + Bài làm + Barem)</strong>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="closeCopyPreview()">Ẩn khung xem trước</button>
+          </div>
+          <pre id="copy-preview-pre" class="copy-preview-pre"></pre>
+        </div>
+
+        <div class="workspace-split">
+          <!-- LEFT COLUMN: CLINICAL VIGNETTE -->
+          <aside aria-label="Thông tin bệnh án lâm sàng">
+            <div class="vignette-card" id="vignette-container"></div>
+          </aside>
+
+          <!-- RIGHT COLUMN: 7 ESSAY QUESTIONS -->
+          <div class="essay-column" id="essay-questions-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      Nội dung học thuật biên soạn bám sát Chuyên đề Tiếp cận Triệu chứng Tiết niệu, Mục tiêu học tập Ngoại Y3 và tài liệu Bệnh học Ngoại khoa Tiết niệu. Dữ liệu bài làm được tự động đồng bộ qua phiên lưu trữ ứng dụng.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_EXAM_SECONDS = 45 * 60;
+    const PART_A_SECONDS = 30 * 60;
+    const PART_B_SECONDS = 15 * 60;
+
+    const QUESTIONS_META = [
+      {
+        id: 'q1a',
+        part: 'A',
+        code: 'Câu 1a',
+        score: '1,0 điểm',
+        title: 'Xếp các dữ kiện có giá trị chẩn đoán vào đúng nhóm triệu chứng',
+        subprompt: 'Phân nhóm rõ: Triệu chứng cơ năng · Triệu chứng thực thể · Triệu chứng toàn thân & Tiền sử liên quan.'
+      },
+      {
+        id: 'q1b',
+        part: 'A',
+        code: 'Câu 1b',
+        score: '1,0 điểm',
+        title: 'Hỏi thêm 3 điều và Khám thêm 2 điều (mỗi điều nêu rõ mục đích)',
+        subprompt: 'Nêu cụ thể câu hỏi khai thác thêm / nghiệm pháp khám thêm và mục đích xác định hay loại trừ bệnh lý nào.'
+      },
+      {
+        id: 'q2a',
+        part: 'A',
+        code: 'Câu 2a',
+        score: '1,5 điểm',
+        title: 'Liệt kê các vấn đề của người bệnh theo thứ tự ưu tiên & dữ kiện chứng minh',
+        subprompt: 'Ưu tiên tình trạng đe dọa tính mạng hoặc chức năng cơ quan lên đầu, kèm đầy đủ dữ kiện chứng minh từ bệnh án.'
+      },
+      {
+        id: 'q2b',
+        part: 'A',
+        code: 'Câu 2b',
+        score: '1,5 điểm',
+        title: 'Chẩn đoán sơ bộ & 2 Chẩn đoán phân biệt cần nghĩ đến nhất (nêu lý do)',
+        subprompt: 'Ghi đủ Chẩn đoán sơ bộ (bệnh chính + biến chứng/nguy cơ) và 2 Chẩn đoán phân biệt kèm lý do giống/khác.'
+      },
+      {
+        id: 'q2c',
+        part: 'A',
+        code: 'Câu 2c',
+        score: '1,0 điểm',
+        title: 'Biện luận chẩn đoán & Nhận diện biến chứng / Tình huống cấp cứu Ngoại niệu',
+        subprompt: 'Giải thích cơ chế bệnh sinh triệu chứng đặc trưng và phân tích nguy cơ cấp cứu cần can thiệp ngay.'
+      },
+      {
+        id: 'q3a',
+        part: 'B',
+        code: 'Câu 3a',
+        score: '2,0 điểm',
+        title: 'Đề xuất Cận lâm sàng chẩn đoán & Biện luận kết quả kỳ vọng',
+        subprompt: 'Chỉ định theo thứ tự từ đầu tay đến tiêu chuẩn vàng (xét nghiệm nước tiểu, máu, hình ảnh học) và dự kiến kết quả.'
+      },
+      {
+        id: 'q3b',
+        part: 'B',
+        code: 'Câu 3b',
+        score: '2,0 điểm',
+        title: 'Hướng xử trí ban đầu, Nguyên tắc điều trị & Theo dõi',
+        subprompt: 'Nêu rõ xử trí cấp cứu hay trì hoãn, hồi sức, chỉ định dẫn lưu/phẫu thuật và các biến chứng cần theo dõi.'
+      }
+    ];
+
+    const CLINICAL_CASES = [
+      {
+        id: 'case-1-ureteral-stone',
+        code: 'CA 01 · TIẾT NIỆU CẤP CỨU',
+        title: 'Cơn đau quặn thận do Sỏi niệu quản kẹt đoạn dưới (Nguy cơ Urosepsis)',
+        urgency: 'critical',
+        urgencyLabel: 'Cấp cứu tối khẩn',
+        categories: ['critical', 'obstruction'],
+        tags: ['Sỏi niệu quản dưới', 'Thận ứ nước', 'Urosepsis', 'Rung thận (+)'],
+        teaser: 'Nam 42 tuổi, đau quặn hông lưng phải lan bìu, sốt cao 39,2°C rét run, tụt huyết áp 95/60 mmHg, rung thận phải dương tính dữ dội.',
+        patient: {
+          demographics: 'Nam, 42 tuổi · Nghề nghiệp: Tài xế đường dài',
+          chiefComplaint: 'Đau dữ dội vùng hông lưng phải và sốt cao rét run',
+          history: `Cách nhập viện 18 giờ, sau chuyến lái xe đường dài, bệnh nhân xuất hiện đau đột ngột, dữ dội như xoắn vặn vùng sườn – thắt lưng phải, đau lan chếch ra trước xuống hố chậu phải, vùng bẹn và bìu phải; không lan lên vai hay ngực. Bệnh nhân vật vã, lăn lộn, không tìm được tư thế giảm đau, kèm buồn nôn, nôn 2 lần, tiểu rắt và buốt nhẹ. Cách nhập viện 4 giờ, bệnh nhân lên cơn sốt cao 39,2°C kèm rét run vã mồ hôi, tiểu ít dần và nước tiểu đục hồng.`,
+          pastHistory: `Tiền sử uống ít nước khi chạy xe; cách đây 2 năm từng siêu âm phát hiện sỏi nhỏ thận phải 5 mm nhưng không điều trị. Chưa ghi nhận tiền sử đái tháo đường hay mổ bụng trước đây.`,
+          vitals: [
+            { name: 'Mạch', value: '114 lần/phút', flag: 'alert' },
+            { name: 'Huyết áp', value: '95/60 mmHg', flag: 'alert' },
+            { name: 'Nhiệt độ', value: '39,2 °C', flag: 'alert' },
+            { name: 'Nhịp thở', value: '22 lần/phút', flag: 'warn' }
+          ],
+          exam: `Bệnh nhân tỉnh, tiếp xúc chậm nhẹ, vẻ mặt nhiễm trùng, môi khô lưỡi dơ. Bụng mềm, không có phản ứng hay đề kháng thành bụng. Ấn đau rõ điểm niệu quản trên và giữa bên phải; khối cơ cạnh sống phải co cứng nhẹ; dấu hiệu rung thận phải (+) dữ dội. Vùng hạ vị không có cầu bàng quang; lỗ bẹn hai bên kín, bìu và tinh hoàn hai bên kích thước bình thường, ấn không đau.`
+        },
+        hints: {
+          q1a: {
+            tier1: [
+              'Đâu là tính chất đặc trưng giúp phân biệt cơn đau quặn thận với đau do viêm phúc mạc?',
+              'Dấu hiệu sinh tồn nào báo động tình trạng nhiễm khuẩn huyết từ đường niệu?'
+            ],
+            tier2: ['Cơn đau quặn thận', 'Hướng lan bẹn – bìu', 'Vật vã không tư thế giảm đau', 'Rung thận (+) dữ dội', 'Tam chứng nhiễm khuẩn huyết (Sốt cao rét run + Mạch nhanh + Tụt HA)']
+          },
+          q1b: {
+            tier1: [
+              'Ở nam giới đau lan bìu phải, cần hỏi và khám thêm gì để loại trừ cấp cứu vùng bẹn bìu và ngoại khoa ổ bụng?',
+              'Cần đánh giá lượng nước tiểu 24h và tiền sử dị ứng thuốc trước khi làm cận lâm sàng hay dùng kháng sinh?'
+            ],
+            tier2: ['Lượng nước tiểu giờ / vô niệu', 'Điểm McBurney & phản ứng hố chậu phải', 'Khám tinh hoàn – mào tinh & lỗ thoát vị', 'Tiền sử dị ứng kháng sinh / thuốc cản quang']
+          },
+          q2a: {
+            tier1: [
+              'Giữa cơn đau quặn thận và tình trạng nhiễm khuẩn + tụt huyết áp, vấn đề nào đe dọa tính mạng trước mắt?',
+              'Tắc nghẽn kèm nhiễm khuẩn ở đường niệu trên tạo ra hội chứng gì?'
+            ],
+            tier2: ['Hội chứng nhiễm khuẩn huyết đường niệu (Urosepsis) / Tiền sốc nhiễm khuẩn', 'Nhiễm khuẩn tiết niệu trên (Viêm thận – bể thận cấp / Ứ mủ thận)', 'Hội chứng tắc nghẽn đường niệu trên cấp (Cơn đau quặn thận)']
+          },
+          q2b: {
+            tier1: [
+              'Chẩn đoán sơ bộ cần gọi tên cả nguyên nhân tắc nghẽn và biến chứng nhiễm khuẩn.',
+              'Hai bệnh cảnh nào dễ nhầm với đau hố chậu phải/hông lưng phải và đau lan bìu?'
+            ],
+            tier2: ['Viêm thận – bể thận cấp / Ứ mủ thận phải nghi do sỏi niệu quản đoạn dưới biến chứng Urosepsis', 'Viêm ruột thừa cấp (đặc biệt sau manh tràng)', 'Xoắn tinh hoàn hoặc Viêm mào tinh hoàn cấp phải']
+          },
+          q2c: {
+            tier1: [
+              'Tại sao bệnh nhân lại có tiểu rắt, tiểu buốt khi sỏi kẹt ở niệu quản đoạn dưới?',
+              'Tại sao nhiễm khuẩn tiết niệu có tắc nghẽn lại diễn tiến nhanh sang Urosepsis?'
+            ],
+            tier2: ['Tăng áp lực đột ngột đài bể thận', 'Co thắt cơ trơn niệu quản', 'Niệu quản nội thành kích thích tam giác bàng quang', 'Ứ mủ trên dòng tắc gây du khuẩn huyết ồ ạt']
+          },
+          q3a: {
+            tier1: [
+              'Xét nghiệm vi sinh nào bắt buộc trước khi dùng kháng sinh tĩnh mạch?',
+              'Phương tiện hình ảnh nào là đầu tay tại giường và phương tiện nào là tiêu chuẩn vàng tìm sỏi niệu quản?'
+            ],
+            tier2: ['Cấy máu (2 mẫu) & Cấy nước tiểu – Kháng sinh đồ', 'TPTNT (Bạch cầu esterase, Nitrit)', 'Công thức máu, CRP/Procalcitonin, Lactat, Ure/Creatinin/eGFR', 'Siêu âm hệ tiết niệu (giãn đài bể thận)', 'MSCT hệ niệu không tiêm cản quang (tiêu chuẩn vàng)']
+          },
+          q3b: {
+            tier1: [
+              'Với nhiễm khuẩn tiết niệu có tắc nghẽn và dấu hiệu Urosepsis, kháng sinh đơn thuần có đủ không?',
+              'Các phương pháp giải áp cấp cứu đường niệu trên gồm những kỹ thuật nào?'
+            ],
+            tier2: ['Hồi sức dịch tinh thể & vận mạch nếu cần', 'Kháng sinh tĩnh mạch phổ rộng phủ Gram âm ngay giờ đầu', 'Dẫn lưu giải áp đường niệu tối khẩn (Đặt sonde JJ hoặc Mở thận ra da)', 'Trì hoãn tán sỏi cho đến khi hết nhiễm khuẩn']
+          }
+        },
+        rubrics: {
+          q1a: `• Cơ năng: Đau đột ngột dữ dội vùng sườn–thắt lưng phải lan hố chậu, bẹn, bìu phải; vật vã không có tư thế giảm đau; buồn nôn, nôn; tiểu buốt, tiểu rắt, tiểu ít dần, nước tiểu đục hồng.
+• Thực thể: Bụng mềm không đề kháng; ấn đau điểm niệu quản trên & giữa phải; co cứng cơ cạnh sống; rung thận phải (+) dữ dội; lỗ bẹn kín, bìu bình thường.
+• Toàn thân & Tiền sử: Sốt cao 39,2°C rét run, mạch 114 l/p, HA 95/60 mmHg, nhịp thở 22 l/p (dấu hiệu nhiễm khuẩn huyết); tiền sử sỏi thận phải 5 mm, lái xe đường dài uống ít nước.`,
+          q1b: `• Hỏi 1: Số lượng nước tiểu chính xác những giờ qua (xác định thiểu niệu/vô niệu gợi ý tắc nghẽn trên thận độc nhất hoặc tổn thương thận cấp).
+• Hỏi 2: Triệu chứng rối loạn tiêu hóa chi tiết, chán ăn, thay đổi thói quen đại tiện (phân biệt viêm ruột thừa cấp, tắc ruột).
+• Hỏi 3: Tiền sử dị ứng kháng sinh, thuốc cản quang và bệnh nền suy giảm miễn dịch/ĐTĐ (đảm bảo an toàn chỉ định thuốc và tiên lượng nhiễm khuẩn).
+• Khám 1: Khám lại kỹ điểm McBurney, dấu hiệu Rovsing, Psoas và phản ứng thành bụng (loại trừ viêm ruột thừa sau manh tràng kích thích niệu quản).
+• Khám 2: Thực hiện nghiệm pháp chạm thận, bập bềnh thận phải và kiểm tra phản xạ da bìu (đánh giá thận ứ nước/ứ mủ to và loại trừ xoắn tinh hoàn).`,
+          q2a: `1. Hội chứng đáp ứng viêm toàn thân / Nguy cơ sốc nhiễm khuẩn từ đường niệu (Urosepsis): Sốt 39,2°C rét run, mạch 114 l/p, HA 95/60 mmHg, thở 22 l/p.
+2. Hội chứng nhiễm khuẩn đường tiết niệu trên: Đau hông lưng phải, rung thận (+) dữ dội, nước tiểu đục, sốt cao rét run.
+3. Hội chứng tắc nghẽn đường tiết niệu trên cấp (Cơn đau quặn thận phải): Đau đột ngột vùng hông lưng lan bẹn bìu, vật vã, tiểu ít dần, tiền sử sỏi thận phải.
+4. Hội chứng kích thích đường tiểu dưới thứ phát: Tiểu buốt, tiểu rắt do sỏi xuống đoạn niệu quản sát bàng quang.`,
+          q2b: `• Chẩn đoán sơ bộ: Nhiễm khuẩn tiết niệu trên (Viêm thận – bể thận cấp / Ứ mủ thận phải) do sỏi niệu quản phải đoạn dưới gây tắc nghẽn, biến chứng tiền sốc nhiễm khuẩn từ đường niệu (Urosepsis).
+• Chẩn đoán phân biệt 1: Viêm ruột thừa cấp (đặc biệt thể sau manh tràng) — Lý do: cũng gây đau hố chậu/hông lưng phải, sốt, buồn nôn và đôi khi kích thích niệu quản; khác biệt ở bụng mềm không đề kháng khu trú McBurney và cơn đau quặn thận điển hình lan bìu.
+• Chẩn đoán phân biệt 2: Viêm mào tinh hoàn – tinh hoàn cấp hoặc Xoắn tinh hoàn phải — Lý do: có đau lan vùng bẹn bìu, sốt (viêm mào tinh); khác biệt vì khám bìu và tinh hoàn bình thường.`,
+          q2c: `Sỏi từ thận phải di chuyển xuống kẹt ở đoạn niệu quản dưới (gần đoạn nội thành bàng quang) làm tăng áp lực đột ngột đài bể thận và co thắt cơ trơn niệu quản gây cơn đau quặn thận dữ dội, đồng thời kích thích vùng tam giác bàng quang gây tiểu buốt rắt. Vi khuẩn Gram âm (thường gặp E. coli) phát triển mạnh trong bể thận ứ đọng dẫn tới ứ mủ bể thận; áp lực cao đẩy vi khuẩn và nội độc tố vào tuần hoàn gây Urosepsis (mạch nhanh, tụt huyết áp). Đây là cấp cứu Ngoại khoa tối khẩn vì kháng sinh không thể thấm tốt vào ổ tắc nghẽn nếu chưa giải áp.`,
+          q3a: `• Nước tiểu: TPTNT (kỳ vọng Bạch cầu esterase +, Nitrit +, hồng cầu niệu), Soi cặn lắng (nhiều bạch cầu, trụ bạch cầu), Cấy nước tiểu & kháng sinh đồ (xác định tác nhân thường gặp E. coli).
+• Máu: Cấy máu 2 mẫu trước kháng sinh; Công thức máu (bạch cầu tăng cao chuyển trái), CRP & Procalcitonin tăng mạnh, Lactat máu tăng (đánh giá độ nặng Urosepsis), Ure/Creatinin/eGFR và Điện giải đồ (tầm soát AKI sau thận/nhiễm khuẩn).
+• Hình ảnh học: Siêu âm hệ tiết niệu đầu tay (kỳ vọng thấy thận phải ứ nước giãn đài bể thận, có thể thấy hồi âm lợn cợn mủ và sỏi đoạn sát bàng quang); MSCT hệ niệu không cản quang là tiêu chuẩn vàng xác định chính xác vị trí, kích thước viên sỏi niệu quản.`,
+          q3b: `• Nguyên tắc tối khẩn: Nhiễm khuẩn tiết niệu kèm tắc nghẽn là cấp cứu Ngoại khoa, phải vừa hồi sức nhiễm khuẩn vừa dẫn lưu giải áp đường niệu ngay lập tức.
+• Hồi sức & Nội khoa: Truyền dịch tinh thể nâng huyết áp theo mục tiêu, hạ sốt, giảm đau – giãn cơ trơn (không lạm dụng NSAIDs khi đang tụt HA/nguy cơ AKI); cấy máu–nước tiểu xong dùng ngay kháng sinh đường tĩnh mạch phổ rộng phủ trực khuẩn Gram âm đường ruột trong giờ đầu.
+• Can thiệp giải áp: Đặt thông niệu quản JJ ngược dòng hoặc Mở thận phải ra da (PCN) dưới hướng dẫn siêu âm để dẫn lưu mủ giải áp bể thận; tuyệt đối không tán sỏi cấp cứu trong lúc đang nhiễm khuẩn huyết.
+• Theo dõi: Sinh hiệu, lượng nước tiểu/giờ (đặc biệt qua ống dẫn lưu), độ thanh thải lactat, chức năng thận và kết quả cấy để xuống thang kháng sinh.`
+        }
+      },
+      {
+        id: 'case-2-bph-retention',
+        code: 'CA 02 · TIẾT NIỆU TẮC NGHẼN',
+        title: 'Phì đại lành tính tuyến tiền liệt (BPH) — Bí tiểu mạn & Suy thận sau thận',
+        urgency: 'high',
+        urgencyLabel: 'Cần giải áp & bảo tồn thận',
+        categories: ['obstruction'],
+        tags: ['BPH', 'LUTS / IPSS', 'Bí tiểu mạn', 'Tiểu rỉ tràn đầy', 'Cầu bàng quang (+)'],
+        teaser: 'Nam 71 tuổi, tiểu rỉ liên tục vào ban đêm, tiểu khó tia yếu nhiều năm, cầu bàng quang căng to ít đau, phù nhẹ 2 chân, mệt mỏi buồn nôn.',
+        patient: {
+          demographics: 'Nam, 71 tuổi · Nghề nghiệp: Hưu trí',
+          chiefComplaint: 'Tiểu rỉ liên tục không tự chủ về đêm, mệt mỏi và phù nhẹ hai chân',
+          history: `Khoảng 3 năm nay, bệnh nhân xuất hiện hội chứng đường tiểu dưới tiến triển tăng dần: tiểu ngập ngừng, phải rặn khi khởi đầu, tia tiểu yếu, nhỏ giọt cuối bãi và tiểu đêm 4–5 lần/đêm (tổng điểm IPSS đánh giá đạt 24 điểm). Hai tuần gần đây, bệnh nhân thường xuyên tự rỉ nước tiểu từng ít một vào quần cả ngày lẫn đêm dù không có cảm giác buồn tiểu dữ dội; kèm ăn kém, buồn nôn buổi sáng, phù nhẹ hai mắt cá chân.`,
+          pastHistory: `Tăng huyết áp đang dùng Amlodipine 5 mg/ngày. Không có tiền sử chấn thương niệu đạo, chưa từng đặt thông tiểu hay phẫu thuật vùng tiểu khung.`,
+          vitals: [
+            { name: 'Mạch', value: '86 lần/phút', flag: 'normal' },
+            { name: 'Huyết áp', value: '155/90 mmHg', flag: 'warn' },
+            { name: 'Nhiệt độ', value: '36,8 °C', flag: 'normal' },
+            { name: 'Nhịp thở', value: '18 lần/phút', flag: 'normal' }
+          ],
+          exam: `Da niêm hơi nhợt, phù mềm nhẹ quanh mắt cá hai bên. Bụng mềm; vùng hạ vị trên xương mu nhô lên một khối tròn cân đối ở đường giữa, kích thước lớn gần tới rốn, bề mặt nhẵn, ranh giới rõ, mật độ căng, không di động, gõ đục hình vòng cung bề lõm quay xuống dưới; ấn vào khối u bệnh nhân chỉ cảm giác tức nhẹ (không đau chói vật vã) và có vài giọt nước tiểu rỉ ra ở lỗ sáo. Hố thắt lưng hai bên đầy nhẹ, rung thận (-). Thăm trực tràng (DRE): Tuyến tiền liệt to tròn đều (~50 g), đẩy lồi vào lòng trực tràng, mật độ chắc đàn hồi như đầu chóp mũi, bề mặt trơn láng, ranh giới rõ, mất rãnh giữa, ấn không đau.`
+        },
+        hints: {
+          q1a: {
+            tier1: [
+              'Dấu hiệu nào giúp phân biệt giữa tiểu són thực sự với tiểu rỉ tràn đầy trong bí tiểu mạn?',
+              'Đặc điểm nào khi thăm trực tràng (DRE) ủng hộ BPH hơn là ung thư tuyến tiền liệt?'
+            ],
+            tier2: ['LUTS tống xuất & chứa đựng (IPSS 24đ)', 'Tiểu rỉ tràn đầy (Overflow incontinence)', 'Cầu bàng quang (+) ít đau', 'DRE: To tròn, chắc đàn hồi, trơn láng, mất rãnh giữa', 'Hội chứng tăng ure huyết / phù']
+          },
+          q1b: {
+            tier1: [
+              'Để tránh nhầm tiểu đêm do BPH với bệnh lý nội khoa, cần hỏi thêm đặc điểm gì về lượng nước tiểu ban đêm?',
+              'Khi nghi ngờ suy thận sau thận và hẹp niệu đạo, cần hỏi và khám thêm dấu hiệu gì?'
+            ],
+            tier2: ['Tỷ lệ lượng nước tiểu ban đêm (>33% = đa niệu về đêm)', 'Lượng nước uống buổi tối & thuốc lợi tiểu', 'Tiền sử bệnh lây truyền / viêm niệu đạo (hẹp niệu đạo)', 'Khám thần kinh vùng tầng sinh môn & phản xạ hành hang (bàng quang thần kinh)']
+          },
+          q2a: {
+            tier1: [
+              'Tác động nguy hiểm nhất lên đường niệu trên của bí tiểu mạn kéo dài là gì?',
+              'Sắp xếp ưu tiên từ biến chứng toàn thân/thận đến tình trạng tắc nghẽn tại chỗ.'
+            ],
+            tier2: ['Nghi ngờ suy thận sau thận (ứ nước thận 2 bên, buồn nôn, phù, da niêm nhợt)', 'Bí tiểu mạn / Cầu bàng quang (+)', 'Hội chứng tắc nghẽn đường tiểu dưới (BOO) nặng (IPSS 24đ)', 'Tăng huyết áp / Phì đại lành tính tuyến tiền liệt (DRE)']
+          },
+          q2b: {
+            tier1: [
+              'Định khu giải phẫu của BPH nằm ở vùng nào của tuyến tiền liệt?',
+              'Hai nguyên nhân khác cũng gây tắc nghẽn đường tiểu dưới hoặc cầu bàng quang ở nam lớn tuổi?'
+            ],
+            tier2: ['Bí tiểu mạn biến chứng suy thận sau thận do BPH', 'Ung thư tuyến tiền liệt (vùng ngoại vi, nhân cứng đá)', 'Hẹp niệu đạo hoặc Bàng quang thần kinh']
+          },
+          q2c: {
+            tier1: [
+              'Giải thích cơ chế tại sao bàng quang căng to tới gần rốn mà bệnh nhân không đau dữ dội như bí tiểu cấp?',
+              'Cơ chế nào làm áp lực bàng quang ảnh hưởng lên chức năng hai thận?'
+            ],
+            tier2: ['Bàng quang giãn mất bù mạn tính', 'Tiểu rỉ tràn đầy khi áp lực bàng quang vượt áp lực cơ thắt', 'Trào ngược bàng quang – niệu quản hai bên', 'Ứ nước thận hai bên gây suy thận sau thận']
+          },
+          q3a: {
+            tier1: [
+              'Xét nghiệm máu nào tối quan trọng để đánh giá mức độ suy thận và biến chứng đe dọa tính mạng tim mạch?',
+              'Siêu âm cần đo những thông số gì ở ca này?'
+            ],
+            tier2: ['Ure, Creatinin, eGFR, Điện giải đồ (tăng Kali máu)', 'Khí máu / Dự trữ kiềm (toan chuyển hóa)', 'TPTNT & Cấy nước tiểu', 'Siêu âm hệ tiết niệu (ứ nước thận 2 bên, thành bàng quang dày bè hõm, thể tích TLT, PVR)', 'PSA huyết thanh (sau giải áp/loại trừ viêm để tầm soát K TLT)']
+          },
+          q3b: {
+            tier1: [
+              'Khi đặt thông tiểu cho bệnh nhân bí tiểu mạn, cần theo dõi hiện tượng gì trong 24 giờ đầu?',
+              'Khi nào có chỉ định phẫu thuật (TURP) thay vì chỉ dùng thuốc?'
+            ],
+            tier2: ['Đặt thông tiểu lưu giải áp niệu đạo ngay', 'Theo dõi đa niệu sau giải áp (Post-obstructive diuresis) & bù dịch điện giải', 'Thuốc chẹn alpha-1 & ức chế 5-alpha-reductase', 'Chỉ định phẫu thuật (TURP / bóc nhân) khi đã biến chứng suy thận sau thận, bí tiểu tái diễn']
+          }
+        },
+        rubrics: {
+          q1a: `• Cơ năng: LUTS tống xuất (tiểu ngập ngừng, phải rặn, tia yếu, nhỏ giọt cuối bãi) và chứa đựng (tiểu đêm 4–5 lần), IPSS 24 điểm (mức độ nặng); tiểu rỉ liên tục từng ít một không tự chủ (tiểu rỉ tràn đầy).
+• Thực thể: Cầu bàng quang (+) lớn gần tới rốn, gõ đục bề lõm quay xuống dưới, ấn ít đau và rỉ nước tiểu; hố thắt lưng đầy nhẹ, rung thận (-); DRE tuyến tiền liệt to ~50 g, mật độ chắc đàn hồi, trơn láng, ranh giới rõ, mất rãnh giữa, không đau.
+• Toàn thân & Tiền sử: Da niêm hơi nhợt, phù nhẹ mắt cá 2 bên, ăn kém buồn nôn (gợi ý hội chứng ure huyết cao); nam 71 tuổi, tăng HA.`,
+          q1b: `• Hỏi 1: Ước lượng lượng nước tiểu ban đêm so với cả ngày và thói quen uống nước buổi tối (phân biệt tiểu đêm do giảm sức chứa với đa niệu về đêm >33% ở người cao tuổi do suy tim/uống nước nhiều).
+• Hỏi 2: Tiền sử viêm niệu đạo, tiểu ra máu đại thể, sụt cân hay đau xương vùng chậu (gợi ý hẹp niệu đạo hoặc ung thư tuyến tiền liệt).
+• Hỏi 3: Các triệu chứng yếu tê hai chân, táo bón mạn tính hoặc bệnh lý đái tháo đường/cột sống (tầm soát bàng quang thần kinh).
+• Khám 1: Khám kỹ cơ quan sinh dục ngoài, sờ dọc niệu đạo và lỗ sáo (loại trừ hẹp lỗ sáo, xơ cứng niệu đạo hay sỏi kẹt niệu đạo).
+• Khám 2: Khám thần kinh khu trú: cảm giác vùng tầng sinh môn (yên ngựa), trương lực cơ thắt hậu môn và phản xạ hành – hang (loại trừ bàng quang thần kinh).`,
+          q2a: `1. Nguy cơ suy thận sau thận (Tổn thương thận cấp hoặc Đợt cấp suy thận mạn): Phù nhẹ 2 chân, da niêm nhợt, buồn nôn, cầu bàng quang căng to mạn tính.
+2. Bí tiểu mạn tính biểu hiện tiểu rỉ tràn đầy: Cầu bàng quang (+) gần tới rốn nhưng ít đau, nước tiểu tự rỉ.
+3. Hội chứng tắc nghẽn đường tiểu dưới nặng (BOO): LUTS kéo dài 3 năm, IPSS 24 điểm.
+4. Phì đại lành tính tuyến tiền liệt (BPH): DRE tuyến to đều mất rãnh giữa, chắc đàn hồi; kèm tăng huyết áp.`,
+          q2b: `• Chẩn đoán sơ bộ: Bí tiểu mạn biến chứng nghi suy thận sau thận do Phì đại lành tính tuyến tiền liệt (BPH).
+• Chẩn đoán phân biệt 1: Ung thư tuyến tiền liệt giai đoạn tiến triển — Lý do: cùng gây tắc nghẽn đường ra bàng quang và bí tiểu ở nam lớn tuổi; khác biệt là ung thư thường xuất phát từ vùng ngoại vi nên DRE hay sờ thấy nhân cứng như đá, bề mặt lổn nhổn, mất di động.
+• Chẩn đoán phân biệt 2: Bàng quang thần kinh hoặc Hẹp niệu đạo — Lý do: đều gây ứ đọng nước tiểu mạn tính và tiểu rỉ tràn đầy; khác biệt qua tiền sử chấn thương/viêm niệu đạo, thăm khám thần kinh tầng sinh môn và kích thước tuyến tiền liệt.`,
+          q2c: `BPH phát sinh từ vùng chuyển tiếp tuyến tiền liệt, phát triển vào lòng niệu đạo gây tắc nghẽn đường ra bàng quang (BOO). Diễn tiến âm thầm nhiều năm làm cơ bàng quang lúc đầu phì đại bù trừ (tạo bè hõm) rồi giãn mỏng mất bù, giảm cảm giác căng đau, tích tụ lượng nước tiểu tồn dư lớn gây bí tiểu mạn. Khi áp lực trong bàng quang vượt quá sức cản cơ thắt niệu đạo sẽ rỉ từng ít một (tiểu rỉ tràn đầy). Áp lực cao kéo dài truyền ngược lên hai niệu quản gây trào ngược bàng quang – niệu quản, ứ nước đài bể thận hai bên và suy thận sau thận.`,
+          q3a: `• Xét nghiệm máu: Ure, Creatinin huyết thanh, eGFR và Điện giải đồ (đánh giá mức độ suy thận và phát hiện tăng Kali máu cấp cứu); Công thức máu (tầm soát thiếu máu mạn nếu suy thận kéo dài); định lượng PSA (lưu ý làm ở thời điểm ổn định tránh tăng giả do bí tiểu/đặt sonde).
+• Nước tiểu: TPTNT và Cấy nước tiểu (tầm soát nhiễm khuẩn tiết niệu đi kèm do ứ đọng).
+• Hình ảnh học: Siêu âm hệ tiết niệu là đầu tay (đánh giá tình trạng giãn đài bể thận hai bên, độ dày vỏ nhu mô thận, thành bàng quang dày có bè hõm, kích thước/độ lồi TLT và thể tích tồn dư PVR).`,
+          q3b: `• Giải áp ngay lập tức: Đặt thông tiểu niệu đạo vô khuẩn dẫn lưu nước tiểu giải áp hệ niệu (tránh kẹp ngắt quãng quá lâu hoặc rút sớm; lưu ý theo dõi tiểu máu do giảm áp đột ngột).
+• Hồi sức & Theo dõi sau giải áp: Theo dõi sát lượng nước tiểu mỗi giờ để phát hiện hội chứng đa niệu sau giải áp (Post-obstructive diuresis >200 ml/giờ kéo dài), theo dõi điện giải đồ (hạ Kali, hạ Natri) và hồi phục chức năng thận. Điều chỉnh tăng Kali máu nếu có.
+• Điều trị đặc hiệu: Khi tình trạng thận ổn định và hết nhiễm khuẩn, điều trị thuốc chẹn alpha-1 (như Tamsulosin) kết hợp ức chế 5-alpha-reductase, đồng thời hội chẩn chỉ định phẫu thuật (cắt đốt nội soi tuyến tiền liệt - TURP) vì BPH đã có biến chứng suy thận sau thận / bí tiểu mạn.`
+        }
+      },
+      {
+        id: 'case-3-bladder-stone',
+        code: 'CA 03 · ĐƯỜNG NIỆU DƯỚI',
+        title: 'Sỏi bàng quang (Tiểu ngắt quãng giữa dòng & Tiểu máu cuối bãi)',
+        urgency: 'standard',
+        urgencyLabel: 'Can thiệp bán khẩn',
+        categories: ['obstruction'],
+        tags: ['Sỏi bàng quang', 'Tiểu ngắt quãng giữa dòng', 'Đau lan quy đầu', 'Bóng cản âm'],
+        teaser: 'Nam 58 tuổi, tiểu buốt tăng vọt cuối bãi, đau nhói hạ vị lan ra đầu dương vật, đang tiểu tia nước đột ngột ngắt lại và tiểu tiếp khi đổi tư thế.',
+        patient: {
+          demographics: 'Nam, 58 tuổi · Nghề nghiệp: Công nhân cơ khí',
+          chiefComplaint: 'Tiểu buốt cuối bãi dữ dội và tiểu ngắt quãng giữa dòng',
+          history: `Hai tháng nay, bệnh nhân thường xuyên đau nhói vùng hạ vị mỗi khi đi tiểu, cơn đau lan dọc theo niệu đạo ra đầu quy đầu và tăng vọt ở cuối bãi tiểu. Đặc biệt, khi đang đi tiểu bình thường, dòng nước tiểu đột ngột bị ngắt quãng dừng hẳn lại kèm đau buốt chói; khi bệnh nhân lắc nhẹ hông hoặc chuyển sang tư thế nằm nghiêng thì tiểu tiếp được, cuối bãi thỉnh thoảng rỉ vài giọt máu tươi. Bệnh nhân không sốt, không đau hông lưng.`,
+          pastHistory: `Cách đây 3 năm từng được chẩn đoán phì đại tuyến tiền liệt nhẹ, tiểu hơi yếu nhưng tự ngưng thuốc hơn 1 năm nay. Không có tiền sử đặt thông tiểu kéo dài.`,
+          vitals: [
+            { name: 'Mạch', value: '80 lần/phút', flag: 'normal' },
+            { name: 'Huyết áp', value: '130/80 mmHg', flag: 'normal' },
+            { name: 'Nhiệt độ', value: '36,9 °C', flag: 'normal' },
+            { name: 'Nhịp thở', value: '17 lần/phút', flag: 'normal' }
+          ],
+          exam: `Bụng mềm, ấn tức nhẹ vùng hạ vị trên xương mu, không thấy cầu bàng quang căng to. Hai hố thắt lưng không đầy, chạm thận (-), rung thận (-). Cơ quan sinh dục ngoài: lỗ sáo sạch không có dịch tiết mủ, dọc niệu đạo trước không sờ thấy khối cứng hay hạt sỏi kẹt. Thăm trực tràng (DRE): tuyến tiền liệt to nhẹ (~35 g), mật độ chắc đàn hồi, bề mặt nhẵn, ranh giới rõ, ấn không đau.`
+        },
+        hints: {
+          q1a: {
+            tier1: [
+              'Triệu chứng nào có giá trị gợi ý cao nhất tình trạng dị vật/sỏi di động trong lòng bàng quang?',
+              'Có yếu tố nền nào giải thích sự hình thành sỏi tại bàng quang ở bệnh nhân nam 58 tuổi?'
+            ],
+            tier2: ['Tiểu ngắt quãng giữa dòng (thay đổi tư thế tiểu tiếp)', 'Đau hạ vị lan quy đầu tăng vọt cuối bãi', 'Tiểu máu cuối bãi', 'Không sốt, rung thận (-)', 'Tiền sử BPH bỏ trị']
+          },
+          q1b: {
+            tier1: [
+              'Khi bệnh nhân nam 58 tuổi có tiểu máu, cần hỏi thêm đặc điểm gì để không bỏ sót u bàng quang?',
+              'Cần khai thác yếu tố nguy cơ nghề nghiệp nào liên quan đến ung thư biểu mô niệu mạc?'
+            ],
+            tier2: ['Tiểu máu toàn bãi không đau hay chỉ cuối bãi', 'Tiền sử hút thuốc lá / hóa chất công nghiệp', 'Từng tiểu ra hạt sỏi hay dị vật', 'Khám hạch bẹn / sờ nắn vùng bàng quang hai tay']
+          },
+          q2a: {
+            tier1: [
+              'Sắp xếp các vấn đề từ hội chứng kích thích/tắc nghẽn cơ học tại bàng quang đến bệnh lý nền tuyến tiền liệt.'
+            ],
+            tier2: ['Hội chứng kích thích & tắc nghẽn cổ bàng quang kiểu cơ học', 'Tiểu máu đại thể cuối bãi', 'Tắc nghẽn đường ra bàng quang nền (BPH)']
+          },
+          q2b: {
+            tier1: [
+              'Cần phân biệt với bệnh lý ác tính nào ở bàng quang cũng gây tiểu máu ở người trên 50 tuổi?',
+              'Cần phân biệt với tình trạng viêm nhiễm cấp tính nào?'
+            ],
+            tier2: ['Sỏi bàng quang thứ phát sau BPH', 'U bàng quang (ung thư bàng quang)', 'Viêm bàng quang cấp hoặc Sỏi kẹt niệu đạo/đoạn nội thành']
+          },
+          q2c: {
+            tier1: [
+              'Tại sao đang tiểu lại ngắt dòng đột ngột và đổi tư thế lại tiểu tiếp được?',
+              'Tại sao BPH lại tạo điều kiện sinh sỏi bàng quang?'
+            ],
+            tier2: ['Sỏi lăn bít cổ bàng quang như van bi', 'Đau buốt cuối bãi do cơ bàng quang co bóp ép vào sỏi vùng tam giác', 'Ứ đọng nước tiểu tồn dư (PVR tăng) do BPH gây kết tinh sỏi']
+          },
+          q3a: {
+            tier1: [
+              'Trên siêu âm, dấu hiệu đặc trưng của sỏi bàng quang là gì?',
+              'X-quang KUB có phát hiện được tất cả sỏi bàng quang không?'
+            ],
+            tier2: ['Siêu âm hệ tiết niệu (nốt tăng âm kèm bóng cản âm, di động theo tư thế, đo PVR & TLT)', 'X-quang KUB (tìm sỏi cản quang vùng tiểu khung)', 'TPTNT & Cấy nước tiểu', 'Nội soi bàng quang (loại trừ u bàng quang / sỏi không cản quang)']
+          },
+          q3b: {
+            tier1: [
+              'Nếu chỉ gắp/tán sỏi bàng quang mà bỏ qua BPH thì hậu quả gì sẽ xảy ra?',
+              'Điều kiện an toàn trước khi nội soi tán sỏi là gì?'
+            ],
+            tier2: ['Kiểm soát nhiễm khuẩn niệu trước thủ thuật', 'Tán sỏi bàng quang nội soi ngược dòng (hoặc mổ mở nếu sỏi quá lớn)', 'Giải quyết đồng thời nguyên nhân tắc nghẽn (điều trị nội khoa BPH hoặc TURP)', 'Uống nhiều nước dự phòng tái phát']
+          }
+        },
+        rubrics: {
+          q1a: `• Cơ năng: Đau nhói hạ vị lan dọc niệu đạo ra quy đầu, đau buốt tăng vọt cuối bãi tiểu; tiểu ngắt quãng giữa dòng (thay đổi tư thế lại tiểu tiếp được); tiểu máu cuối bãi vài giọt; không sốt, không đau hông lưng.
+• Thực thể: Bụng mềm, ấn tức nhẹ trên xương mu, không cầu bàng quang; chạm thận (-), rung thận (-); lỗ sáo sạch, niệu đạo không sờ thấy dị vật; DRE tuyến tiền liệt to nhẹ ~35 g, chắc đàn hồi, trơn láng, không đau.
+• Toàn thân & Tiền sử: Sinh hiệu ổn định; nam 58 tuổi, tiền sử BPH bỏ trị >1 năm, công nhân cơ khí.`,
+          q1b: `• Hỏi 1: Có từng xuất hiện các đợt tiểu máu đại thể toàn bãi, máu tươi hay máu cục mà hoàn toàn không đau buốt trước đó không (loại trừ ung thư bàng quang).
+• Hỏi 2: Tiền sử hút thuốc lá và tiếp xúc hóa chất/dung môi công nghiệp cơ khí (yếu tố nguy cơ u đường tiết niệu).
+• Hỏi 3: Các triệu chứng tắc nghẽn mạn tính (tia tiểu yếu, phải rặn, tiểu đêm) và tiền sử từng tiểu ra sỏi nhỏ hoặc phẫu thuật vùng chậu (đánh giá mức độ BPH nền và nguồn gốc sỏi).
+• Khám 1: Sờ nắn kỹ vùng hạ vị và ấn trực tiếp gốc dương vật/tầng sinh môn dọc niệu đạo (loại trừ sỏi kẹt niệu đạo sau hoặc dị vật niệu đạo).
+• Khám 2: Khám hạch bẹn hai bên và kiểm tra phản xạ thần kinh đáy chậu (tầm soát di căn hạch u vùng chậu hoặc rối loạn cơ bàng quang).`,
+          q2a: `1. Hội chứng tắc nghẽn cổ bàng quang kiểu van cơ học: Tiểu ngắt quãng giữa dòng, đổi tư thế tiểu tiếp được.
+2. Hội chứng kích thích vùng tam giác bàng quang & Tiểu máu cuối bãi: Đau nhói hạ vị lan quy đầu tăng vọt cuối bãi, tiểu rỉ máu cuối bãi.
+3. Hội chứng tắc nghẽn đường ra bàng quang nền: Tiền sử BPH bỏ trị, DRE tuyến tiền liệt to nhẹ ~35 g.`,
+          q2b: `• Chẩn đoán sơ bộ: Sỏi bàng quang thứ phát trên nền Phì đại lành tính tuyến tiền liệt (BPH).
+• Chẩn đoán phân biệt 1: U bàng quang (nhất là u nhú có cuống gần cổ bàng quang) — Lý do: ở nam >50 tuổi có tiểu máu đại thể và đôi khi u có cuống gây tắc cổ bàng quang ngắt dòng; cần lưu ý quy tắc tiểu máu đại thể không đau phải loại trừ u đường niệu.
+• Chẩn đoán phân biệt 2: Viêm bàng quang cấp hoặc Sỏi niệu quản đoạn nội thành bàng quang — Lý do: cùng gây tiểu buốt cuối bãi, tiểu máu cuối bãi, không sốt; khác biệt ở triệu chứng ngắt quãng giữa dòng cơ học điển hình của sỏi tự do trong lòng bàng quang.`,
+          q2c: `Viên sỏi di động tự do trong lòng bàng quang: khi đang tiểu, dòng nước tiểu cuốn viên sỏi lăn tới bít chặt cổ bàng quang khiến tia tiểu ngừng đột ngột; khi đổi tư thế, sỏi lăn khỏi cổ bàng quang nên tiểu tiếp được. Ở cuối bãi, cơ bàng quang co bóp mạnh ép trực tiếp viên sỏi vào vùng tam giác bàng quang giàu thụ thể thần kinh gây đau nhói lan dọc niệu đạo ra quy đầu và trầy xước niêm mạc gây tiểu máu cuối bãi. Tình trạng BPH bỏ trị làm tăng nước tiểu tồn dư (PVR) khiến cặn tinh thể ứ đọng tạo thành sỏi.`,
+          q3a: `• Nước tiểu: TPTNT (kỳ vọng có hồng cầu niệu, có thể kèm bạch cầu esterase nếu bội nhiễm, tinh thể niệu); Cấy nước tiểu trước can thiệp nội soi.
+• Máu: Công thức máu, Ure, Creatinin, eGFR, Đông máu cơ bản (chuẩn bị can thiệp), PSA (tầm soát theo tuổi khi ổn định).
+• Hình ảnh học: Siêu âm hệ tiết niệu đầu tay (kỳ vọng nốt tăng âm trong bàng quang kèm bóng cản âm, thay đổi vị trí khi cho bệnh nhân nghiêng người; đồng thời đo thể tích TLT, PVR và kiểm tra sỏi thận/niệu quản đi kèm); Chụp KUB (đánh giá sỏi cản quang, số lượng, kích thước; lưu ý 10% sỏi acid uric không cản quang); Nội soi bàng quang chẩn đoán xác định và loại trừ u bàng quang phối hợp.`,
+          q3b: `• Nội khoa chuẩn bị: Giảm đau, giãn cơ trơn giảm co thắt tam giác bàng quang; điều trị kháng sinh nếu cấy nước tiểu dương tính trước khi nội soi tán sỏi.
+• Can thiệp ngoại khoa: Nội soi niệu đạo – bàng quang tán sỏi bằng laser hoặc xung hơi (nếu sỏi quá to >3–4 cm hoặc nhiều viên lớn cân nhắc mổ mở lấy sỏi bàng quang).
+• Giải quyết nguyên nhân gốc: Điều trị BPH tích cực (chẹn alpha-1 ± ức chế 5-alpha-reductase, hoặc kết hợp TURP cùng thì nếu có chỉ định) để hết tồn dư nước tiểu; dặn uống >2 lít nước/ngày và theo dõi tái phát.`
+        }
+      },
+      {
+        id: 'case-4-testicular-torsion',
+        code: 'CA 04 · CẤP CỨU TỐI KHẨN',
+        title: 'Xoắn tinh hoàn tối khẩn (Cửa sổ vàng 6h & Dấu hiệu Prehn)',
+        urgency: 'critical',
+        urgencyLabel: 'Tối khẩn < 6 giờ',
+        categories: ['critical', 'trauma'],
+        tags: ['Xoắn tinh hoàn', 'Cửa sổ 6 giờ', 'Prehn âm tính', 'Mất phản xạ da bìu'],
+        teaser: 'Nam 15 tuổi, đau đột ngột dữ dội bìu trái lúc 2h sáng đang ngủ (giờ thứ 3), tinh hoàn kéo lên cao nằm ngang, mất phản xạ da bìu, dấu Prehn (-).',
+        patient: {
+          demographics: 'Nam, 15 tuổi · Học sinh THCS',
+          chiefComplaint: 'Đau đột ngột, dữ dội bìu trái từ lúc rạng sáng',
+          history: `Lúc 2 giờ sáng khi đang ngủ, bệnh nhân đột ngột thức giấc vì đau chói dữ dội vùng bìu trái, cơn đau tăng nhanh đến mức không chịu nổi, lan lên vùng bẹn trái kèm buồn nôn và nôn 2 lần. Nhập cấp cứu ở giờ thứ 3 sau khởi phát. Bệnh nhân hoàn toàn không sốt, không tiểu buốt, không tiểu rắt, không tiết dịch niệu đạo và không có tiền sử chấn thương vùng bìu.`,
+          pastHistory: `Khỏe mạnh, chưa từng mổ vùng bẹn bìu; cách đây 2 tháng từng có một đợt đau thoáng qua bìu trái khoảng 15 phút rồi tự hết.`,
+          vitals: [
+            { name: 'Mạch', value: '108 lần/phút', flag: 'warn' },
+            { name: 'Huyết áp', value: '120/75 mmHg', flag: 'normal' },
+            { name: 'Nhiệt độ', value: '36,7 °C', flag: 'normal' },
+            { name: 'Nhịp thở', value: '20 lần/phút', flag: 'normal' }
+          ],
+          exam: `Bệnh nhân ôm bìu trái, vã mồ hôi vì đau. Da bìu trái sưng nề nhẹ, hơi ửng đỏ. Khám bìu trái: tinh hoàn trái bị kéo rút lên cao sát gốc bìu (high-riding) và xoay theo trục nằm ngang, mật độ chắc căng, ấn đau chói cực độ; sờ phía trên thấy thừng tinh xoắn dày thành nút; mất hoàn toàn phản xạ da bìu bên trái; nghiệm pháp Prehn âm tính (khi nâng nhẹ bìu trái lên phía xương mu, bệnh nhân đau tăng dữ dội hơn). Hai lỗ bẹn nông kín, không có khối phồng vùng ống bẹn; bụng mềm, rung thận (-). Tinh hoàn phải nằm thấp bình thường, phản xạ da bìu phải còn.`
+        },
+        hints: {
+          q1a: {
+            tier1: [
+              'Hoàn cảnh khởi phát và lứa tuổi nào cực kỳ điển hình cho xoắn tinh hoàn?',
+              'Bốn dấu hiệu thực thể kinh điển tại bìu giúp phân biệt xoắn tinh hoàn với viêm mào tinh?'
+            ],
+            tier2: ['Nam 15 tuổi, đau đột ngột lúc đang ngủ (giờ thứ 3)', 'Tiền sử đau tự hết thoáng qua (xoắn từng hồi)', 'Tinh hoàn treo cao nằm ngang', 'Mất phản xạ da bìu', 'Dấu hiệu Prehn âm tính', 'Không sốt, không tiểu buốt']
+          },
+          q1b: {
+            tier1: [
+              'Cần hỏi thêm gì về nguy cơ nhiễm trùng lây truyền hoặc quai bị để củng cố loại trừ viêm mào tinh hoàn?',
+              'Ở trẻ 15 tuổi đau bìu dữ dội lan bẹn, cần khám thêm vùng bụng và hố thắt lưng nào?'
+            ],
+            tier2: ['Thời gian chính xác từ lúc khởi phát (tính cửa sổ 6 giờ) & thời điểm ăn cuối (chuẩn bị mê)', 'Triệu chứng quai bị / nhiễm khuẩn niệu / hoạt động tình dục', 'Khám lỗ bẹn nông – sâu khi rặn/ho (loại trừ thoát vị bẹn nghẹt)', 'Khám bụng & điểm niệu quản (loại trừ đau quy chiếu sỏi niệu quản)']
+          },
+          q2a: {
+            tier1: [
+              'Vấn đề cấp bách nhất đe dọa mất cơ quan là gì?',
+              'Tại sao tiền sử cơn đau thoáng qua cách đây 2 tháng lại quan trọng?'
+            ],
+            tier2: ['Hội chứng bìu cấp (Acute scrotum) giờ thứ 3 nghi xoắn thừng tinh', 'Nguy cơ nhồi máu hoại tử tinh hoàn trái nếu vượt mốc 6 giờ', 'Tiền sử gợi ý xoắn tinh hoàn từng hồi / dị dạng Bell-clapper']
+          },
+          q2b: {
+            tier1: [
+              'Bệnh lý nào hay bị chẩn đoán nhầm nhất với xoắn tinh hoàn trong hội chứng bìu cấp?',
+              'Ngoài viêm mào tinh hoàn, khối đau cấp vùng bẹn – bìu ở thiếu niên còn có thể là cấp cứu ngoại khoa nào?'
+            ],
+            tier2: ['Xoắn tinh hoàn trái cấp tính (giờ thứ 3)', 'Viêm mào tinh hoàn – tinh hoàn cấp trái', 'Thoát vị bẹn nghẹt hoặc Xoắn mấu phụ tinh hoàn']
+          },
+          q2c: {
+            tier1: [
+              'Giải thích tại sao tinh hoàn lại bị kéo lên cao và mất phản xạ da bìu?',
+              'Nếu lâm sàng đã quá điển hình, có nên chờ siêu âm Doppler hay chụp CT mới mổ không?'
+            ],
+            tier2: ['Thừng tinh xoắn làm ngắn chiều dài cuống mạch → tinh hoàn treo cao', 'Tắc tĩnh mạch rồi động mạch gây thiếu máu nuôi tối cấp', 'Dị dạng quả lắc chuông (Bell-clapper deformity)', 'Chẩn đoán lâm sàng là quyết định — KHÔNG để siêu âm trì hoãn mổ trong cửa sổ 6 giờ']
+          },
+          q3a: {
+            tier1: [
+              'Khi lâm sàng điển hình ở giờ thứ 3, vai trò của cận lâm sàng là gì?',
+              'Nếu làm siêu âm Doppler ngay tại phòng mổ/cấp cứu thì thấy hình ảnh gì?'
+            ],
+            tier2: ['Bộ xét nghiệm tiền phẫu cấp cứu (CTM, Đông máu cơ bản, Nhóm máu, Sinh hóa)', 'Siêu âm Doppler màu bìu CHỈ làm nhanh nếu không trì hoãn mổ (kỳ vọng mất/giảm phổ mạch máu tinh hoàn trái, dấu hiệu xoáy nước thừng tinh)', 'TPTNT (kỳ vọng bình thường, loại trừ UTI)']
+          },
+          q3b: {
+            tier1: [
+              'Phẫu thuật thám sát bìu trong xoắn tinh hoàn chỉ mổ một bên trái hay phải xử lý cả bên phải?',
+              'Làm sao quyết định giữ lại hay cắt bỏ tinh hoàn sau khi tháo xoắn?'
+            ],
+            tier2: ['Phẫu thuật thám sát bìu cấp cứu NGAY LẬP TỨC (trước mốc 6 giờ)', 'Tháo xoắn thừng tinh, ủ ấm bằng gạc huyết thanh ấm đánh giá tưới máu', 'Bảo tồn cố định tinh hoàn nếu hồi phục; cắt tinh hoàn nếu hoại tử không hồi phục', 'BẮT BUỘC cố định tinh hoàn đối bên (phòng dị dạng Bell-clapper hai bên)']
+          }
+        },
+        rubrics: {
+          q1a: `• Cơ năng: Đau đột ngột, dữ dội cực độ bìu trái lúc 2 giờ sáng đang ngủ (giờ thứ 3), lan bẹn trái; buồn nôn, nôn 2 lần; KHÔNG sốt, KHÔNG tiểu buốt rắt.
+• Thực thể: Da bìu trái nề đỏ nhẹ; tinh hoàn trái bị kéo lên cao (high-riding) và nằm ngang, mật độ chắc căng, ấn đau chói; sờ thấy thừng tinh xoắn dày; mất phản xạ da bìu trái; dấu hiệu Prehn âm tính (nâng bìu đau tăng); lỗ bẹn kín, bụng mềm.
+• Toàn thân & Tiền sử: Nam 15 tuổi (tuổi dậy thì nguy cơ cao), mạch 108 l/p (do đau), không sốt; tiền sử đau thoáng qua bìu trái tự hết (gợi ý xoắn từng hồi).`,
+          q1b: `• Hỏi 1: Thời điểm ăn uống cuối cùng và tiền sử dị ứng thuốc mê/tê (chuẩn bị gây mê phẫu thuật cấp cứu ngay).
+• Hỏi 2: Tiền sử sưng tuyến mang tai (quai bị), sốt trước đó, tiết dịch niệu đạo hoặc quan hệ tình dục (củng cố loại trừ viêm mào tinh – tinh hoàn cấp).
+• Hỏi 3: Khởi phát cơn đau có liên quan vận động mạnh/chấn thương hoặc các cơn đau tương tự trước đây không (xác định xoắn từng hồi).
+• Khám 1: Kiểm tra kỹ vùng bẹn và bụng dưới (xác định tách biệt được cực trên khối sưng với lỗ bẹn nông, loại trừ thoát vị bẹn nghẹt).
+• Khám 2: So sánh kỹ tư thế, kích thước, phản xạ da bìu bên phải và tìm dấu chấm xanh (blue-dot sign) cực trên tinh hoàn (đánh giá nguy cơ dị dạng Bell-clapper đối bên và phân biệt xoắn mấu phụ tinh hoàn).`,
+          q2a: `1. Hội chứng bìu cấp tối khẩn cấp (nghi Xoắn tinh hoàn trái giờ thứ 3): Nguy cơ nhồi máu hoại tử mất tinh hoàn trái nếu vượt quá cửa sổ vàng 6 giờ.
+2. Nguy cơ sốc đau & phản xạ phế vị: Đau dữ dội, vã mồ hôi, mạch 108 l/p, nôn ói.
+3. Nguy cơ xoắn tinh hoàn đối bên tiềm ẩn: Do dị dạng giải phẫu Bell-clapper thường xuất hiện ở cả hai bên.`,
+          q2b: `• Chẩn đoán sơ bộ: Xoắn tinh hoàn trái cấp tính giờ thứ 3 (cấp cứu Ngoại niệu tối khẩn).
+• Chẩn đoán phân biệt 1: Viêm mào tinh hoàn – tinh hoàn cấp — Lý do: cũng gây sưng đau bìu cấp; khác biệt ở viêm mào tinh thường khởi phát từ từ hơn, có sốt, tiểu buốt/UTI, tinh hoàn sưng mềm nề, phản xạ da bìu còn và dấu hiệu Prehn dương tính (nâng bìu đỡ đau).
+• Chẩn đoán phân biệt 2: Thoát vị bẹn nghẹt (hoặc Xoắn mấu phụ tinh hoàn) — Lý do: thoát vị nghẹt cũng đau cấp vùng bẹn bìu kèm nôn ói; khác biệt vì thoát vị nghẹt không tách được cực trên khối phồng khỏi lỗ bẹn nông và có hội chứng tắc ruột.`,
+          q2c: `Ở thiếu niên, bất thường cố định lá tạng màng tinh hoàn vào mào tinh (dị dạng quả lắc chuông – Bell-clapper deformity) làm tinh hoàn di động tự do trong bao tinh hoàn và dễ tự xoắn quanh cuống thừng tinh khi đang ngủ hoặc vận động. Khi thừng tinh xoắn, chiều dài dây thừng tinh rút ngắn kéo tinh hoàn lên cao và nằm ngang, gây mất phản xạ da bìu và tắc nghẽn dòng máu (tĩnh mạch tắc trước rồi động mạch tắc sau). Dấu hiệu Prehn âm tính là đặc trưng. Quy tắc vàng: chẩn đoán xoắn tinh hoàn dựa vào lâm sàng, không được để chẩn đoán hình ảnh làm chậm phẫu thuật quá mốc 6 giờ.`,
+          q3a: `• Xét nghiệm tiền phẫu khẩn: Công thức máu, Đông máu cơ bản (PT, aPTT), Nhóm máu, Sinh hóa cơ bản (để chuyển thẳng phòng mổ ngay, không chờ đợi kết quả kéo dài).
+• Tổng phân tích nước tiểu: Kỳ vọng bình thường (không bạch cầu/nitrit), giúp loại trừ nhiễm khuẩn tiết niệu – viêm mào tinh hoàn.
+• Siêu âm Doppler bìu: KHÔNG bắt buộc khi lâm sàng đã điển hình và tuyệt đối không được trì hoãn mổ; chỉ thực hiện nhanh tại giường nếu có sẵn ngay để ghi nhận giảm/mất tín hiệu mạch máu trong nhu mô tinh hoàn trái và dấu xoáy nước cuống thừng tinh.`,
+          q3b: `• Chỉ định phẫu thuật tối khẩn: Báo phòng mổ thám sát bìu cấp cứu ngay lập tức trong cửa sổ vàng < 6 giờ (giảm đau tích cực, nhịn ăn uống, chuẩn bị mê).
+• Xử trí trong mổ: Mở đường giữa hoặc ngang bìu trái, tháo xoắn thừng tinh, đắp gạc ấm đánh giá sự hồi phục tưới máu tinh hoàn. Nếu tinh hoàn hồng trở lại → bảo tồn và khâu cố định tinh hoàn vào vách bìu; nếu hoại tử đen không hồi phục → cắt bỏ tinh hoàn trái.
+• Bước bắt buộc: Khâu cố định tinh hoàn bên phải (cố định hai bên) để phòng ngừa xoắn tinh hoàn đối bên trong tương lai. Theo dõi hậu phẫu tụ máu bìu, nhiễm trùng vết mổ và tư vấn bệnh nhân/gia đình.`
+        }
+      },
+      {
+        id: 'case-5-bladder-rupture',
+        code: 'CA 05 · CHẤN THƯƠNG TIẾT NIỆU',
+        title: 'Chấn thương vỡ bàng quang (Phân biệt Trong vs Ngoài phúc mạc khoang Retzius)',
+        urgency: 'critical',
+        urgencyLabel: 'Cấp cứu Ngoại khoa',
+        categories: ['critical', 'trauma'],
+        tags: ['Vỡ bàng quang trong phúc mạc', 'Vòm bàng quang', 'Khoang Retzius', 'Viêm phúc mạc hóa học'],
+        teaser: 'Nam 29 tuổi, TNGT va đập trực tiếp vùng hạ vị sau khi uống bia (bàng quang đầy), không tiểu được, tiểu rỉ ít máu, bụng đau lan tỏa có phản ứng thành bụng.',
+        patient: {
+          demographics: 'Nam, 29 tuổi · Nghề nghiệp: Nhân viên kinh doanh',
+          chiefComplaint: 'Đau bụng vùng hạ vị lan khắp bụng và không tiểu được sau tai nạn giao thông',
+          history: `Cách nhập viện 2 giờ, bệnh nhân vừa dự tiệc uống nhiều bia (chưa kịp đi tiểu) thì bị tai nạn xe máy, ghi nhận ghi-đông xe va đập trực tiếp rất mạnh vào vùng bụng dưới (hạ vị). Sau va đập, bệnh nhân đau chói vùng hạ vị, cơn đau nhanh chóng lan khắp ổ bụng kèm buồn nôn. Bệnh nhân rất mót tiểu nhưng hoàn toàn không tiểu được, chỉ rỉ ra vài giọt nước tiểu lẫn máu đỏ tươi ở miệng sáo. Không chấn thương đầu, không đau ngực.`,
+          pastHistory: `Khỏe mạnh, không tiền sử bệnh lý tiết niệu hay phẫu thuật ổ bụng trước đây.`,
+          vitals: [
+            { name: 'Mạch', value: '110 lần/phút', flag: 'alert' },
+            { name: 'Huyết áp', value: '105/65 mmHg', flag: 'warn' },
+            { name: 'Nhiệt độ', value: '37,3 °C', flag: 'normal' },
+            { name: 'Nhịp thở', value: '22 lần/phút', flag: 'warn' }
+          ],
+          exam: `Bệnh nhân tỉnh táo (GCS 15), nằm im hạn chế cử động vì đau bụng tăng khi ho hay xoay trở. Da vùng hạ vị bầm tím nhẹ. Bụng chướng nhẹ, ấn đau lan tỏa và có phản ứng thành bụng rõ ở vùng hạ vị và hai hố chậu; gõ đục vùng thấp hai bên hông; nhu động ruột giảm. Khám vùng trên xương mu KHÔNG sờ thấy khối cầu bàng quang dù bệnh nhân rất mót tiểu và uống nhiều nước trước tai nạn. Ép bóp khung chậu vững, không đau chói xương mu. Tầng sinh môn không tụ máu hình cánh bướm; lỗ sáo có ít vết máu khô; thăm trực tràng (DRE) tuyến tiền liệt đúng vị trí, không bị đẩy lên cao (không dấu hiệu bập bềnh tiền liệt tuyến), túi cùng Douglas đau.`
+        },
+        hints: {
+          q1a: {
+            tier1: [
+              'Cơ chế chấn thương nào (bàng quang căng đầy + va đập hạ vị) đặc trưng cho vỡ bàng quang vị trí nào?',
+              'Dấu hiệu khám bụng và khám khung chậu – tầng sinh môn nào giúp phân định loại vỡ?'
+            ],
+            tier2: ['Cơ chế: Bàng quang căng đầy + va đập trực tiếp hạ vị', 'Mót tiểu không tiểu được + Không có cầu bàng quang', 'Phản ứng thành bụng lan tỏa & gõ đục vùng thấp', 'Khung chậu vững, không tụ máu tầng sinh môn', 'DRE: Tuyến tiền liệt không di lệch lên cao']
+          },
+          q1b: {
+            tier1: [
+              'Trước khi đặt thông tiểu ở bệnh nhân chấn thương vùng hạ vị có máu ở lỗ sáo, phải loại trừ tổn thương nào?',
+              'Trong chấn thương bụng kín, cần khám thêm các tạng khác nào trong ổ bụng?'
+            ],
+            tier2: ['Cơ chế va đập chi tiết & thời điểm uống bia/đi tiểu lần cuối', 'Đánh giá dấu hiệu xuất huyết nội (mạch, HA, gõ đục vùng thấp, siêu âm FAST)', 'Kiểm tra kỹ máu tươi ở miệng sáo (loại trừ chấn thương niệu đạo sau)', 'Khám theo phác đồ ABCDE loại trừ chấn thương tạng đặc/tạng rỗng phối hợp']
+          },
+          q2a: {
+            tier1: [
+              'Giữa tình trạng viêm phúc mạc/tổn thương tạng bụng và rối loạn tiểu tiện, vấn đề nào xếp ưu tiên số 1?'
+            ],
+            tier2: ['Hội chứng viêm phúc mạc (nghi viêm phúc mạc hóa học do nước tiểu) & Nguy cơ sốc', 'Bí tiểu mất cầu bàng quang sau chấn thương hạ vị', 'Theo dõi tổn thương niệu đạo phối hợp (có máu lỗ sáo)']
+          },
+          q2b: {
+            tier1: [
+              'Phân biệt hai thể giải phẫu chính của vỡ bàng quang: trong phúc mạc và ngoài phúc mạc.',
+              'Trong chấn thương bụng kín có phản ứng thành bụng lan tỏa, bệnh lý ngoại khoa nào cũng biểu hiện tương tự?'
+            ],
+            tier2: ['Vỡ bàng quang trong phúc mạc', 'Vỡ bàng quang ngoài phúc mạc (khoang Retzius)', 'Vỡ tạng rỗng đường tiêu hóa (ruột non/đại tràng) hoặc Chấn thương tạng đặc gây xuất huyết nội']
+          },
+          q2c: {
+            tier1: [
+              'Tại sao vỡ trong phúc mạc thường xảy ra ở vòm bàng quang khi bàng quang căng đầy?',
+              'Khác biệt giải phẫu đường thoát nước tiểu giữa vỡ trong phúc mạc và ngoài phúc mạc (khoang Retzius)?',
+              'Hiện tượng "giả tăng ure/creatinin máu" (pseudo-azotemia) trong vỡ bàng quang trong phúc mạc là gì?'
+            ],
+            tier2: ['Vòm bàng quang được phủ phúc mạc — điểm yếu nhất khi căng đầy', 'Nước tiểu vào ổ bụng gây viêm phúc mạc hóa học', 'Vỡ ngoài phúc mạc hay kèm gãy khung chậu → thoát dịch khoang Retzius', 'Pseudo-azotemia (tái hấp thu ure/creatinin qua phúc mạc)']
+          },
+          q3a: {
+            tier1: [
+              'Phương tiện chẩn đoán hình ảnh nào là tiêu chuẩn vàng xác định vị trí vỡ bàng quang và phân biệt trong/ngoài phúc mạc?',
+              'Nếu nghi ngờ tổn thương niệu đạo kèm theo (có ít máu lỗ sáo), làm thủ thuật gì trước khi đặt thông tiểu?'
+            ],
+            tier2: ['Siêu âm FAST tại giường (dịch tự do ổ bụng)', 'Chụp niệu đạo ngược dòng (RUG) trước nếu nghi chấn thương niệu đạo', 'Chụp CT bàng quang có bơm cản quang ngược dòng (CT cystography) hoặc Chụp bàng quang ngược dòng', 'X-quang khung chậu thẳng, Ure/Creatinin (tăng giả tạo pseudo-azotemia), CTM']
+          },
+          q3b: {
+            tier1: [
+              'Vỡ bàng quang trong phúc mạc có điều trị bảo tồn bằng đặt thông tiểu đơn thuần được không?',
+              'Hướng điều trị vỡ trong phúc mạc khác gì với vỡ ngoài phúc mạc đơn thuần?'
+            ],
+            tier2: ['Hồi sức theo ABCDE, giảm đau, kháng sinh phổ rộng', 'Vỡ TRONG phúc mạc: BẮT BUỘC phẫu thuật cấp cứu khâu phục hồi vòm bàng quang + rửa ổ bụng + dẫn lưu', 'Vỡ ngoài phúc mạc đơn thuần: dẫn lưu nước tiểu liên tục bằng thông tiểu', 'Đảm bảo thông suốt ống dẫn lưu bàng quang sau mổ']
+          }
+        },
+        rubrics: {
+          q1a: `• Cơ năng: Đau chói hạ vị lan khắp ổ bụng sau va đập trực tiếp ghi-đông khi bàng quang đang căng đầy bia; buồn nôn; mót tiểu dữ dội nhưng không tiểu được, chỉ rỉ vài giọt máu tươi miệng sáo.
+• Thực thể: Bệnh nhân nằm im; hạ vị bầm tím; bụng chướng nhẹ, ấn đau lan tỏa và có phản ứng thành bụng hạ vị – 2 hố chậu; gõ đục vùng thấp; KHÔNG có cầu bàng quang; khung chậu vững; không tụ máu tầng sinh môn; DRE tuyến tiền liệt không đẩy cao, túi cùng Douglas đau.
+• Toàn thân & Tiền sử: Nam 29 tuổi; mạch 110 l/p, HA 105/65 mmHg, thở 22 l/p (dấu hiệu tiền sốc/đau cấp), không sốt.`,
+          q1b: `• Hỏi 1: Thời điểm uống bia và lần đi tiểu cuối cùng trước tai nạn (ước lượng độ căng của bàng quang lúc va đập).
+• Hỏi 2: Triệu chứng chóng mặt, hoa mắt, đau vai (dấu Kehr) hoặc đau ngực – khó thở (tầm soát xuất huyết nội do vỡ lách/gan và chấn thương phối hợp).
+• Hỏi 3: Thời điểm ăn uống gần nhất và tiền sử dị ứng (chuẩn bị gây mê phẫu thuật cấp cứu).
+• Khám 1: Khám theo trình tự ABCDE và kiểm tra toàn diện vùng hạ sườn phải, hạ sườn trái, các lỗ thoát vị (loại trừ vỡ gan, vỡ lách hoặc vỡ ruột non phối hợp).
+• Khám 2: Kiểm tra kỹ miệng sáo xem có máu chảy liên tục không và đánh giá lại mạch, huyết áp, lượng dịch mất theo thời gian (loại trừ đứt niệu đạo và theo dõi sát huyết động).`,
+          q2a: `1. Hội chứng viêm phúc mạc sau chấn thương bụng kín (nghi viêm phúc mạc hóa học do vỡ bàng quang trong phúc mạc): Đau lan tỏa, nằm im, phản ứng thành bụng, gõ đục vùng thấp, mạch 110 l/p, HA 105/65 mmHg.
+2. Hội chứng mất nước tiểu vào ổ bụng / Bí tiểu mất cầu bàng quang: Mót tiểu dữ dội, uống nhiều bia nhưng không tiểu được và không sờ thấy cầu bàng quang.
+3. Theo dõi tổn thương niệu đạo phối hợp: Có ít vết máu ở lỗ sáo (dù khung chậu vững và DRE bình thường).`,
+          q2b: `• Chẩn đoán sơ bộ: Vỡ bàng quang trong phúc mạc do chấn thương bụng kín (cơ chế bàng quang căng đầy va đập trực tiếp hạ vị).
+• Chẩn đoán phân biệt 1: Vỡ bàng quang ngoài phúc mạc — Lý do: cùng có tiền sử chấn thương hạ vị, mót tiểu không tiểu được, tiểu máu và mất cầu bàng quang; khác biệt là vỡ ngoài phúc mạc hay đi kèm gãy khung chậu, nước tiểu thoát vào khoang sau xương mu (khoang Retzius) lan xuống đùi/bìu/tầng sinh môn và ít gây phản ứng phúc mạc lan tỏa ổ bụng.
+• Chẩn đoán phân biệt 2: Vỡ tạng rỗng đường tiêu hóa (vỡ ruột non/đại tràng) hoặc Xuất huyết nội do vỡ tạng đặc — Lý do: chấn thương bụng kín có phản ứng thành bụng lan tỏa, gõ đục vùng thấp và mạch nhanh.`,
+          q2c: `Vòm bàng quang là điểm yếu nhất và có mặt trên được phúc mạc che phủ trực tiếp. Khi bàng quang căng đầy nước tiểu (sau uống bia) và chịu lực va đập trực tiếp vào hạ vị, áp lực thủy tĩnh tăng đột ngột làm rách toác vòm bàng quang, khiến nước tiểu thoát thẳng vào ổ bụng (lan theo rãnh đại tràng, bao quanh các quai ruột) gây viêm phúc mạc hóa học và làm mất cầu bàng quang dù bệnh nhân rất mót tiểu. Lưu ý nước tiểu tái hấp thu qua phúc mạc có thể gây tăng Ure/Creatinin máu giả tạo ("pseudo-azotemia"). Ngược lại, vỡ ngoài phúc mạc thường ở mặt trước/bên kèm gãy khung chậu, thoát dịch vào khoang Retzius.`,
+          q3a: `• Siêu âm tại giường (FAST): Kỳ vọng thấy dịch tự do lượng nhiều trong ổ bụng (khoang Morison, lách-thận, túi cùng Douglas) và bàng quang xẹp.
+• Kiểm tra niệu đạo trước khi đặt thông tiểu: Vì có ít máu lỗ sáo, thực hiện chụp niệu đạo ngược dòng (RUG) để loại trừ tổn thương niệu đạo trước khi đặt sonde Foley.
+• Tiêu chuẩn vàng chẩn đoán vỡ bàng quang: Chụp CT bàng quang có bơm thuốc cản quang ngược dòng (CT cystography) hoặc Chụp bàng quang ngược dòng có cản quang (bơm đủ ~300–350 ml thuốc cản quang pha loãng) — kỳ vọng thấy thuốc cản quang thoát vào khoang phúc mạc, viền quanh các quai ruột và rãnh đại tràng (phân biệt với hình ảnh tụ thuốc dạng ngọn lửa trong khoang Retzius của vỡ ngoài phúc mạc).
+• Xét nghiệm máu: CTM (theo dõi Hct/Hb loại trừ chảy máu phối hợp), Đông máu cơ bản, Nhóm máu, Ure/Creatinin (có thể tăng giả tạo do tái hấp thu qua phúc mạc), Amylase/Lipase.`,
+          q3b: `• Nguyên tắc quyết định: Vỡ bàng quang TRONG phúc mạc BẮT BUỘC phẫu thuật cấp cứu (không điều trị bảo tồn bằng đặt thông tiểu đơn thuần như vỡ ngoài phúc mạc).
+• Hồi sức trước mổ: Bù dịch tinh thể giữ ổn định huyết động theo ABCDE, giảm đau (khi đã có hướng xử trí rõ), kháng sinh dự phòng/điều trị phổ rộng, nhịn ăn, đặt ống thông dạ dày nếu chướng bụng.
+• Phẫu thuật cấp cứu (Nội soi ổ bụng hoặc Mở bụng): Thám sát toàn bộ ổ bụng loại trừ tổn thương ruột/tạng đặc đi kèm, hút rửa sạch nước tiểu trong ổ bụng, cắt lọc mép rách và khâu kín vết vỡ vòm bàng quang 2 lớp bằng chỉ tan, kiểm tra độ kín, đặt dẫn lưu ổ bụng và dẫn lưu nước tiểu liên tục qua thông niệu đạo (hoặc mở bàng quang ra da tùy tổn thương).
+• Hậu phẫu: Theo dõi sát màu sắc và lượng nước tiểu qua sonde đảm bảo thông suốt tuyệt đối, không để tắc ống gây bục đường khâu.`
+        }
+      }
+    ];
+
+    /* Application State */
+    let appState = {
+      currentView: 'dashboard',
+      activeCaseId: null,
+      activeFilter: 'all',
+      answers: {},       // { [caseId]: { q1a: '...', ... } }
+      timers: {},        // { [caseId]: { remainingSeconds: 2700, running: false } }
+      globalRubricOpen: false
+    };
+
+    let timerIntervalId = null;
+
+    function getCaseAnswers(caseId) {
+      if (!appState.answers[caseId]) {
+        appState.answers[caseId] = {};
+      }
+      return appState.answers[caseId];
+    }
+
+    function getCaseTimer(caseId) {
+      if (!appState.timers[caseId]) {
+        appState.timers[caseId] = { remainingSeconds: TOTAL_EXAM_SECONDS, running: false };
+      }
+      return appState.timers[caseId];
+    }
+
+    function countAnsweredForCase(caseId) {
+      const ans = getCaseAnswers(caseId);
+      let count = 0;
+      for (const q of QUESTIONS_META) {
+        if (ans[q.id] && ans[q.id].trim().length >= 10) {
+          count += 1;
+        }
+      }
+      return count;
+    }
+
+    async function persistState() {
+      const chip = document.getElementById('save-status-chip');
+      if (chip) {
+        chip.textContent = 'Đang lưu…';
+        chip.dataset.status = 'info';
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            activeCaseId: appState.activeCaseId,
+            activeFilter: appState.activeFilter,
+            answers: appState.answers,
+            timers: appState.timers
+          });
+        }
+        if (chip) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          chip.textContent = `Đã lưu tự động (${hh}:${mm})`;
+          chip.dataset.status = 'ok';
+        }
+      } catch (err) {
+        if (chip) {
+          chip.textContent = 'Lỗi đồng bộ lưu';
+          chip.dataset.status = 'warn';
+        }
+      }
+    }
+
+    let saveDebounceTimer = null;
+    function schedulePersist() {
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function () {
+        persistState();
+      }, 350);
+    }
+
+    function setCaseFilter(filterKey) {
+      appState.activeFilter = filterKey;
+      const buttons = document.querySelectorAll('.filter-pill');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === filterKey ? 'true' : 'false');
+      });
+      renderDashboard();
+      schedulePersist();
+    }
+
+    function renderDashboard() {
+      const grid = document.getElementById('case-grid');
+      if (!grid) return;
+
+      let totalCompletedCases = 0;
+      let totalAnsweredQuestions = 0;
+      for (const c of CLINICAL_CASES) {
+        const done = countAnsweredForCase(c.id);
+        totalAnsweredQuestions += done;
+        if (done === QUESTIONS_META.length) {
+          totalCompletedCases += 1;
+        }
+      }
+
+      const kpiCases = document.getElementById('kpi-completed-count');
+      const kpiQuestions = document.getElementById('kpi-answered-questions');
+      if (kpiCases) kpiCases.textContent = `${totalCompletedCases} / ${CLINICAL_CASES.length} ca`;
+      if (kpiQuestions) kpiQuestions.textContent = `Đã viết ${totalAnsweredQuestions} / ${CLINICAL_CASES.length * QUESTIONS_META.length} câu trả lời`;
+
+      const filtered = CLINICAL_CASES.filter(function (c) {
+        if (appState.activeFilter === 'all') return true;
+        return c.categories.includes(appState.activeFilter);
+      });
+
+      grid.innerHTML = filtered.map(function (c) {
+        const doneCount = countAnsweredForCase(c.id);
+        const pct = Math.round((doneCount / QUESTIONS_META.length) * 100);
+        const timerState = getCaseTimer(c.id);
+        const minsLeft = Math.ceil(timerState.remainingSeconds / 60);
+        const chipStatus = c.urgency === 'critical' ? 'alert' : (c.urgency === 'high' ? 'warn' : 'info');
+        const btnText = doneCount > 0 ? 'Tiếp tục làm bài' : 'Bắt đầu thi thử 45 phút';
+
+        const tagsHtml = c.tags.map(function (t) {
+          return `<span class="tag-mini">${escapeHtml(t)}</span>`;
+        }).join('');
+
+        return `
+          <article class="case-card" data-urgency="${c.urgency}">
+            <div class="case-card-top">
+              <div class="case-meta-row">
+                <span class="case-code">${escapeHtml(c.code)}</span>
+                <span class="chip" data-status="${chipStatus}">${escapeHtml(c.urgencyLabel)}</span>
+              </div>
+              <h3 class="case-title">${escapeHtml(c.title)}</h3>
+              <p class="case-summary">${escapeHtml(c.teaser)}</p>
+              <div class="case-tags">${tagsHtml}</div>
+            </div>
+            <div>
+              <div class="case-progress-block">
+                <div class="progress-label-row">
+                  <span>Tiến độ: ${doneCount}/${QUESTIONS_META.length} câu</span>
+                  <span>Đồng hồ: còn ${minsLeft} phút</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+              <div class="case-card-actions" style="margin-top: var(--space-md);">
+                <button type="button" class="btn btn-primary" onclick="openCase('${c.id}')">${btnText}</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openCase('${c.id}', true)">Xem đáp án mẫu</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function showDashboard() {
+      stopTimerLoop();
+      if (appState.activeCaseId) {
+        const t = getCaseTimer(appState.activeCaseId);
+        t.running = false;
+      }
+      appState.currentView = 'dashboard';
+      const dash = document.getElementById('dashboard-view');
+      const exam = document.getElementById('exam-view');
+      const navBtn = document.getElementById('nav-dashboard-btn');
+      if (dash) dash.classList.remove('hidden');
+      if (exam) exam.classList.add('hidden');
+      if (navBtn) navBtn.classList.add('hidden');
+      renderDashboard();
+      schedulePersist();
+    }
+
+    function openCase(caseId, openRubricImmediately) {
+      const found = CLINICAL_CASES.find(function (c) { return c.id === caseId; });
+      if (!found) return;
+
+      stopTimerLoop();
+      appState.activeCaseId = caseId;
+      appState.currentView = 'exam';
+      appState.globalRubricOpen = Boolean(openRubricImmediately);
+
+      const dash = document.getElementById('dashboard-view');
+      const exam = document.getElementById('exam-view');
+      const navBtn = document.getElementById('nav-dashboard-btn');
+      if (dash) dash.classList.add('hidden');
+      if (exam) exam.classList.remove('hidden');
+      if (navBtn) navBtn.classList.remove('hidden');
+
+      hideFeedback();
+      closeCopyPreview();
+      renderExamCase(found);
+      updateTimerUI();
+      if (getCaseTimer(caseId).running) {
+        startTimerLoop();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      schedulePersist();
+    }
+
+    function renderExamCase(caseObj) {
+      const vignetteEl = document.getElementById('vignette-container');
+      const questionsEl = document.getElementById('essay-questions-container');
+      const toggleRubricBtn = document.getElementById('toggle-all-rubric-btn');
+      if (!vignetteEl || !questionsEl) return;
+
+      if (toggleRubricBtn) {
+        toggleRubricBtn.textContent = appState.globalRubricOpen ? 'Ẩn tất cả Đáp án mẫu' : 'Hiện Đáp án mẫu';
+      }
+
+      const chipStatus = caseObj.urgency === 'critical' ? 'alert' : (caseObj.urgency === 'high' ? 'warn' : 'info');
+      const vitalsHtml = caseObj.patient.vitals.map(function (v) {
+        return `
+          <div class="vital-box" data-flag="${v.flag}">
+            <div class="vital-name">${escapeHtml(v.name)}</div>
+            <div class="vital-val">${escapeHtml(v.value)}</div>
+          </div>
+        `;
+      }).join('');
+
+      vignetteEl.innerHTML = `
+        <div class="case-meta-row">
+          <span class="case-code">${escapeHtml(caseObj.code)}</span>
+          <span class="chip" data-status="${chipStatus}">${escapeHtml(caseObj.urgencyLabel)}</span>
+        </div>
+        <h2 class="section-title" style="font-size: 1.2rem; margin: 0;">${escapeHtml(caseObj.title)}</h2>
+        <div class="vignette-section">
+          <div class="vignette-section-label">Hành chính &amp; Lý do vào viện</div>
+          <p class="vignette-text"><strong>${escapeHtml(caseObj.patient.demographics)}</strong></p>
+          <p class="vignette-text" style="margin-top: var(--space-xs);">Lý do vào viện: ${escapeHtml(caseObj.patient.chiefComplaint)}</p>
+        </div>
+        <div class="vignette-section">
+          <div class="vignette-section-label">Bệnh sử</div>
+          <p class="vignette-text">${escapeHtml(caseObj.patient.history)}</p>
+        </div>
+        <div class="vignette-section">
+          <div class="vignette-section-label">Tiền sử</div>
+          <p class="vignette-text">${escapeHtml(caseObj.patient.pastHistory)}</p>
+        </div>
+        <div class="vignette-section">
+          <div class="vignette-section-label">Sinh hiệu lúc tiếp nhận</div>
+          <div class="vitals-grid">${vitalsHtml}</div>
+        </div>
+        <div class="vignette-section">
+          <div class="vignette-section-label">Khám thực thể</div>
+          <p class="vignette-text">${escapeHtml(caseObj.patient.exam)}</p>
+        </div>
+      `;
+
+      const answers = getCaseAnswers(caseObj.id);
+      const partAHtml = QUESTIONS_META.filter(function (q) { return q.part === 'A'; })
+        .map(function (q) { return renderQuestionCard(caseObj, q, answers[q.id] || ''); }).join('');
+      const partBHtml = QUESTIONS_META.filter(function (q) { return q.part === 'B'; })
+        .map(function (q) { return renderQuestionCard(caseObj, q, answers[q.id] || ''); }).join('');
+
+      questionsEl.innerHTML = `
+        <div class="part-banner">
+          <div>
+            <h3>PHẦN A · Tiếp cận Lâm sàng &amp; Lập luận Chẩn đoán (5 câu)</h3>
+            <p>Thời gian khuyến nghị: 30 phút đầu (từ phút 45:00 đến phút 15:00). Tổng hợp dữ kiện, đặt giả thuyết và biện luận.</p>
+          </div>
+          <span class="chip" data-status="info">30 phút · 6,0 điểm</span>
+        </div>
+        ${partAHtml}
+        <div class="part-banner">
+          <div>
+            <h3>PHẦN B · Đề xuất Cận lâm sàng &amp; Hướng Xử trí (2 câu)</h3>
+            <p>Thời gian khuyến nghị: 15 phút cuối (từ phút 15:00 đến 00:00). Chọn lọc xét nghiệm, hình ảnh học và phác đồ xử trí.</p>
+          </div>
+          <span class="chip" data-status="warn">15 phút · 4,0 điểm</span>
+        </div>
+        ${partBHtml}
+      `;
+    }
+
+    function renderQuestionCard(caseObj, qMeta, savedValue) {
+      const hintData = caseObj.hints[qMeta.id];
+      const rubricText = caseObj.rubrics[qMeta.id];
+      const wordCount = countWords(savedValue);
+
+      const tier1Items = hintData.tier1.map(function (item) {
+        return `<li>${escapeHtml(item)}</li>`;
+      }).join('');
+
+      const tier2Buttons = hintData.tier2.map(function (kw) {
+        return `<button type="button" class="keyword-btn" onclick="insertKeyword('${caseObj.id}', '${qMeta.id}', this)" data-kw="${escapeHtml(kw)}" title="Nhấn để chèn từ khóa vào cuối bài viết">+ ${escapeHtml(kw)}</button>`;
+      }).join('');
+
+      const rubricLines = rubricText.split('\n').map(function (line) {
+        return `<div style="margin-bottom: var(--space-xs);">${escapeHtml(line)}</div>`;
+      }).join('');
+
+      const rubricHiddenClass = appState.globalRubricOpen ? '' : 'hidden';
+
+      return `
+        <article class="question-card" id="card-${qMeta.id}" data-question-id="${qMeta.id}">
+          <div class="question-header">
+            <div>
+              <label class="question-label" for="input-${qMeta.id}">${escapeHtml(qMeta.code)} — ${escapeHtml(qMeta.title)}</label>
+              <p class="question-subprompt">${escapeHtml(qMeta.subprompt)}</p>
+            </div>
+            <span class="chip" data-status="info">${escapeHtml(qMeta.score)}</span>
+          </div>
+
+          <textarea
+            id="input-${qMeta.id}"
+            class="essay-textarea"
+            oninput="handleEssayInput('${caseObj.id}', '${qMeta.id}', this.value)"
+            placeholder="Nhập bài viết tự luận lâm sàng cho ${escapeHtml(qMeta.code)}…"
+          >${escapeHtml(savedValue)}</textarea>
+
+          <div class="textarea-footer">
+            <span id="wc-${qMeta.id}">Số từ: ${wordCount} · Tự động lưu</span>
+            <div class="hint-controls">
+              <button type="button" class="btn btn-subtle btn-sm" onclick="toggleDrawer('hint1-${qMeta.id}', this)">Gợi ý cấp 1 (Tư duy)</button>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="toggleDrawer('hint2-${qMeta.id}', this)">Gợi ý cấp 2 (Từ khóa)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleDrawer('rubric-${qMeta.id}', this)">Đáp án mẫu</button>
+            </div>
+          </div>
+
+          <div id="hint1-${qMeta.id}" class="hint-drawer hidden" data-tier="1">
+            <div class="hint-drawer-title">Gợi ý cấp 1 — Câu hỏi gợi mở tư duy lâm sàng</div>
+            <ul class="hint-list">${tier1Items}</ul>
+          </div>
+
+          <div id="hint2-${qMeta.id}" class="hint-drawer hidden" data-tier="2">
+            <div class="hint-drawer-title">Gợi ý cấp 2 — Từ khóa y khoa đắt giá (Nhấn để chèn vào bài viết)</div>
+            <div class="keyword-bank">${tier2Buttons}</div>
+          </div>
+
+          <div id="rubric-${qMeta.id}" class="hint-drawer ${rubricHiddenClass}" data-tier="rubric">
+            <div class="hint-drawer-title">Đáp án mẫu chuẩn Bộ môn Ngoại — ${escapeHtml(qMeta.code)} (${escapeHtml(qMeta.score)})</div>
+            <div>${rubricLines}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function handleEssayInput(caseId, qId, val) {
+      const answers = getCaseAnswers(caseId);
+      answers[qId] = val;
+      const wcEl = document.getElementById(`wc-${qId}`);
+      if (wcEl) {
+        wcEl.textContent = `Số từ: ${countWords(val)} · Đang lưu…`;
+      }
+      schedulePersist();
+      setTimeout(function () {
+        const wcAfter = document.getElementById(`wc-${qId}`);
+        if (wcAfter) {
+          wcAfter.textContent = `Số từ: ${countWords(val)} · Đã lưu`;
+        }
+      }, 450);
+    }
+
+    function insertKeyword(caseId, qId, btnEl) {
+      const kw = btnEl.dataset.kw;
+      const textarea = document.getElementById(`input-${qId}`);
+      if (!textarea || !kw) return;
+
+      const current = textarea.value;
+      const separator = current.trim().length === 0 ? '' : (current.endsWith(' ') || current.endsWith('\n') ? '' : ' ');
+      const updated = `${current}${separator}${kw}`;
+      textarea.value = updated;
+      handleEssayInput(caseId, qId, updated);
+      textarea.focus();
+    }
+
+    function toggleDrawer(drawerId) {
+      const drawer = document.getElementById(drawerId);
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+    }
+
+    function toggleAllRubrics() {
+      appState.globalRubricOpen = !appState.globalRubricOpen;
+      const btn = document.getElementById('toggle-all-rubric-btn');
+      if (btn) {
+        btn.textContent = appState.globalRubricOpen ? 'Ẩn tất cả Đáp án mẫu' : 'Hiện Đáp án mẫu';
+      }
+      for (const q of QUESTIONS_META) {
+        const el = document.getElementById(`rubric-${q.id}`);
+        if (el) {
+          if (appState.globalRubricOpen) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      }
+    }
+
+    /* Timer Logic */
+    function formatMMSS(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      if (!appState.activeCaseId) return;
+      const t = getCaseTimer(appState.activeCaseId);
+      const displayEl = document.getElementById('timer-display');
+      const phaseEl = document.getElementById('timer-phase-label');
+      const barEl = document.getElementById('timer-progress-bar');
+      const boxEl = document.getElementById('timer-box');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+
+      if (displayEl) displayEl.textContent = formatMMSS(t.remainingSeconds);
+
+      const isPartA = t.remainingSeconds > PART_B_SECONDS;
+      if (phaseEl) {
+        if (t.remainingSeconds === 0) {
+          phaseEl.textContent = 'Hết giờ làm bài (00:00)';
+        } else if (isPartA) {
+          const partARemaining = t.remainingSeconds - PART_B_SECONDS;
+          phaseEl.textContent = `Phần A · Còn ${formatMMSS(partARemaining)} (sau đó sang Phần B)`;
+        } else {
+          phaseEl.textContent = `Phần B (15p) · Cận lâm sàng & Xử trí`;
+        }
+      }
+
+      if (barEl) {
+        const pct = Math.max(0, Math.min(100, (t.remainingSeconds / TOTAL_EXAM_SECONDS) * 100));
+        barEl.style.width = `${pct}%`;
+      }
+
+      if (boxEl) {
+        if (t.remainingSeconds <= 60) {
+          boxEl.dataset.urgency = 'alert';
+        } else if (t.remainingSeconds <= 300) {
+          boxEl.dataset.urgency = 'warn';
+        } else {
+          boxEl.dataset.urgency = 'normal';
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.textContent = t.running ? 'Tạm dừng' : (t.remainingSeconds < TOTAL_EXAM_SECONDS ? 'Tiếp tục' : 'Bắt đầu');
+      }
+    }
+
+    function startTimerLoop() {
+      stopTimerLoop();
+      timerIntervalId = setInterval(function () {
+        if (!appState.activeCaseId) return;
+        const t = getCaseTimer(appState.activeCaseId);
+        if (!t.running) return;
+        if (t.remainingSeconds > 0) {
+          t.remainingSeconds -= 1;
+          updateTimerUI();
+          if (t.remainingSeconds === PART_B_SECONDS) {
+            showFeedback('Đã hết 30 phút Phần A — chuyển sang 15 phút Phần B (Cận lâm sàng & Xử trí).', 'info');
+          }
+          if (t.remainingSeconds === 0) {
+            t.running = false;
+            stopTimerLoop();
+            updateTimerUI();
+            showFeedback('Hết thời gian 45 phút thi thử! Bạn có thể đối chiếu Đáp án mẫu hoặc Copy bài làm cho AI chấm điểm.', 'alert');
+            schedulePersist();
+          }
+          if (t.remainingSeconds % 15 === 0) {
+            schedulePersist();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimerLoop() {
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    function toggleTimer() {
+      if (!appState.activeCaseId) return;
+      const t = getCaseTimer(appState.activeCaseId);
+      if (t.remainingSeconds === 0) {
+        t.remainingSeconds = TOTAL_EXAM_SECONDS;
+      }
+      t.running = !t.running;
+      if (t.running) {
+        startTimerLoop();
+      } else {
+        stopTimerLoop();
+      }
+      updateTimerUI();
+      schedulePersist();
+    }
+
+    function jumpToPartB() {
+      if (!appState.activeCaseId) return;
+      const t = getCaseTimer(appState.activeCaseId);
+      t.remainingSeconds = PART_B_SECONDS;
+      updateTimerUI();
+      const partBCard = document.querySelector('[data-question-id="q3a"]');
+      if (partBCard) {
+        partBCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showFeedback('Đã chuyển đồng hồ sang mốc 15:00 của Phần B (Cận lâm sàng & Xử trí).', 'info');
+      schedulePersist();
+    }
+
+    function resetTimer() {
+      if (!appState.activeCaseId) return;
+      stopTimerLoop();
+      const t = getCaseTimer(appState.activeCaseId);
+      t.remainingSeconds = TOTAL_EXAM_SECONDS;
+      t.running = false;
+      updateTimerUI();
+      showFeedback('Đã đặt lại đồng hồ về 45:00 (30 phút Phần A + 15 phút Phần B).', 'info');
+      schedulePersist();
+    }
+
+    function resetCurrentCaseAnswers(btn) {
+      if (!appState.activeCaseId) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Nhấn lần nữa để xác nhận xóa';
+        setTimeout(function () {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Xóa bài làm';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Xóa bài làm';
+      appState.answers[appState.activeCaseId] = {};
+      const caseObj = CLINICAL_CASES.find(function (c) { return c.id === appState.activeCaseId; });
+      if (caseObj) {
+        renderExamCase(caseObj);
+      }
+      showFeedback('Đã xóa toàn bộ nội dung bài làm của ca bệnh này.', 'info');
+      schedulePersist();
+    }
+
+    /* Copy Full Submission for AI Grading */
+    function buildSubmissionPrompt(caseObj) {
+      const answers = getCaseAnswers(caseObj.id);
+      const timer = getCaseTimer(caseObj.id);
+      const timeUsedSec = TOTAL_EXAM_SECONDS - timer.remainingSeconds;
+      const lines = [
+        'Hãy đóng vai Giảng viên Bộ môn Ngoại khoa — Chuyên khoa Tiết niệu, chấm điểm chi tiết bài thi tự luận lâm sàng Y3 dưới đây theo thang 10 điểm và đối chiếu với Đáp án mẫu.',
+        '',
+        `=== ĐỀ THI: ${caseObj.title} ===`,
+        `Bệnh nhân: ${caseObj.patient.demographics}`,
+        `Lý do vào viện: ${caseObj.patient.chiefComplaint}`,
+        `Bệnh sử: ${caseObj.patient.history}`,
+        `Tiền sử: ${caseObj.patient.pastHistory}`,
+        `Sinh hiệu: ${caseObj.patient.vitals.map(function (v) { return `${v.name}: ${v.value}`; }).join(' | ')}`,
+        `Khám thực thể: ${caseObj.patient.exam}`,
+        `Thời gian đã làm: ${formatMMSS(timeUsedSec)} / 45:00`,
+        '',
+        '=== BÀI LÀM CỦA SINH VIÊN Y3 ==='
+      ];
+
+      for (const q of QUESTIONS_META) {
+        const studentAns = (answers[q.id] || '').trim();
+        lines.push('');
+        lines.push(`[${q.code} - ${q.score}] ${q.title}`);
+        lines.push(`Trả lời: ${studentAns.length > 0 ? studentAns : '(Chưa trả lời)'}`);
+      }
+
+      lines.push('');
+      lines.push('=== YÊU CẦU CHẤM ĐIỂM ===');
+      lines.push('1. Chấm điểm từng câu (1a, 1b, 2a, 2b, 2c, 3a, 3b) và tổng điểm /10.');
+      lines.push('2. Chỉ ra những từ khóa y khoa đắt giá đã đạt được và những ý quan trọng còn thiếu (đặc biệt là nhận diện cấp cứu Ngoại niệu).');
+      lines.push('3. Gợi ý cách diễn đạt ngắn gọn, mạch lạc chuẩn bệnh án Ngoại Y3.');
+      return lines.join('\n');
+    }
+
+    async function copyFullSubmission() {
+      if (!appState.activeCaseId) return;
+      const caseObj = CLINICAL_CASES.find(function (c) { return c.id === appState.activeCaseId; });
+      if (!caseObj) return;
+
+      const text = buildSubmissionPrompt(caseObj);
+      const previewPanel = document.getElementById('copy-preview-panel');
+      const previewPre = document.getElementById('copy-preview-pre');
+      if (previewPre) previewPre.textContent = text;
+      if (previewPanel) previewPanel.classList.remove('hidden');
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(helper);
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        showFeedback('Đã sao chép toàn bộ bài làm + đề bài vào Clipboard! Bạn có thể dán trực tiếp vào AI để chấm điểm.', 'ok');
+      } else {
+        showFeedback('Trình duyệt hạn chế sao chép tự động — hãy bôi đen và copy trực tiếp trong khung xem trước bên dưới.', 'info');
+      }
+    }
+
+    function closeCopyPreview() {
+      const panel = document.getElementById('copy-preview-panel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function showFeedback(message, type) {
+      const banner = document.getElementById('exam-feedback');
+      const textEl = document.getElementById('exam-feedback-text');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.dataset.type = type || 'info';
+      banner.classList.remove('hidden');
+    }
+
+    function hideFeedback() {
+      const banner = document.getElementById('exam-feedback');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function countWords(str) {
+      const trimmed = (str || '').trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.answers && typeof saved.answers === 'object') {
+              appState.answers = saved.answers;
+            }
+            if (saved.timers && typeof saved.timers === 'object') {
+              appState.timers = saved.timers;
+              for (const k of Object.keys(appState.timers)) {
+                appState.timers[k].running = false;
+              }
+            }
+            if (typeof saved.activeFilter === 'string') {
+              appState.activeFilter = saved.activeFilter;
+            }
+            if (saved.activeCaseId && CLINICAL_CASES.some(function (c) { return c.id === saved.activeCaseId; })) {
+              appState.activeCaseId = saved.activeCaseId;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback smoothly to empty initial state
+      }
+
+      const buttons = document.querySelectorAll('.filter-pill');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === appState.activeFilter ? 'true' : 'false');
+      });
+
+      renderDashboard();
+      if (appState.activeCaseId) {
+        openCase(appState.activeCaseId, false);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
